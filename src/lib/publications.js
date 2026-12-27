@@ -2,7 +2,7 @@ import { content } from "../content.js";
 import { norm } from "./text.js";
 
 export const pubs = content.publications;
-export const typeLabel = { journal: "Journal", conference: "Conference", review: "Under review", thesis: "Thesis" };
+export const typeLabel = { journal: "Journal", conference: "Conference", review: "Under Review", thesis: "Thesis" };
 export const authorsOf = p => p.authors.split(",").map(a => a.trim()).filter(Boolean);
 export const isMe = name => content.profile.authorMatch.some(m => norm(name).includes(norm(m)));
 export const isFirstAuthor = p => p.first ?? isMe(authorsOf(p)[0]);

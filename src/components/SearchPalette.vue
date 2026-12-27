@@ -10,7 +10,7 @@ const router = useRouter(), q = ref(""), sel = ref(0), input = ref(null), list =
 const results = computed(() => (ui.searchOpen ? search(q.value) : []));
 const shown = computed(() => results.value.slice(0, 60));
 const toks = computed(() => tokens(q.value));
-const count = computed(() => (q.value.trim() ? `${results.value.length} result${results.value.length === 1 ? "" : "s"}` : "type to search"));
+const count = computed(() => (q.value.trim() ? `${results.value.length} Result${results.value.length === 1 ? "" : "s"}` : "Type to Search"));
 let returnFocus;
 
 watch(q, () => (sel.value = 0));
@@ -64,17 +64,17 @@ onBeforeUnmount(() => document.removeEventListener("keydown", onKey));
     <div class="cmd__panel" role="dialog" aria-modal="true" aria-label="Search the site">
       <div class="cmd__bar">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-        <input id="cmdInput" ref="input" v-model="q" class="cmd__input" placeholder="Search papers, projects, courses, skills…" autocomplete="off" spellcheck="false" aria-controls="cmdList" />
-        <kbd class="mono">esc</kbd>
+        <input id="cmdInput" ref="input" v-model="q" class="cmd__input" placeholder="Search Papers, Projects and Courses" autocomplete="off" spellcheck="false" aria-controls="cmdList" />
+        <button class="cmd__close" @click="close">Close</button>
       </div>
       <ul id="cmdList" ref="list" class="cmd__list" role="listbox">
         <li v-for="(it, i) in shown" :key="it.type + it.url + it.title" role="option" :class="{ 'is-sel': i === sel }" :aria-selected="i === sel" @click="go(it)" @mousemove="sel = i">
           <span class="cmd__t"><MarkText :text="it.title" :tokens="toks" /><small v-if="it.sub"><MarkText :text="it.sub" :tokens="toks" /></small></span><span class="cmd__k">{{ it.type }}</span>
         </li>
-        <li v-if="q.trim() && !shown.length" class="cmd__empty">No results for “{{ q }}”.</li>
-        <li v-if="q.trim()" class="cmd__all" @click="searchPapers"><span class="cmd__t">Search all publications for “{{ q }}”</span><span class="cmd__k">↵ ⇧</span></li>
+        <li v-if="q.trim() && !shown.length" class="cmd__empty">No Results for “{{ q }}”.</li>
+        <li v-if="q.trim()" class="cmd__all" @click="searchPapers"><span class="cmd__t">Search All Publications for “{{ q }}”</span></li>
       </ul>
-      <div class="cmd__foot mono"><span>↑↓ move</span><span>↵ open</span><span>{{ count }}</span></div>
+      <div class="cmd__foot">{{ count }}</div>
     </div>
   </div>
 </template>

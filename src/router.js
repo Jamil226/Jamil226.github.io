@@ -15,11 +15,11 @@ const NAME = content.profile.name;
 const page = (path, component, title, description) => ({ path, component, meta: { title: `${title} | ${NAME}`, description } });
 
 export const routes = [
-  { path: "/", component: Home, meta: { title: `${NAME} | AI Engineer & Researcher`, description: "Muhammad Jamil: AI engineer, project lead and research proposal writer. Trustworthy healthcare AI, Horizon Europe Health cluster proposals, and software delivered for international clients." } },
+  { path: "/", component: Home, meta: { title: `${NAME} | AI Engineer & Researcher`, description: "Muhammad Jamil: AI engineer, project lead and research proposal writer. Works on healthcare AI, Horizon Europe Health cluster proposals and software for international clients." } },
   page("/about", About, "About", "Biography, experience, education, honours and skills of Muhammad Jamil."),
   page("/blog", Blog, "Blog", "Papers, awards, grants and write-ups by Muhammad Jamil."),
   ...content.posts.filter(p => p.body).map(p => ({ ...page(`/blog/${p.id}`, BlogPost, p.title, p.summary || p.title), props: { post: p } })),
-  page("/consultancy", Consultancy, "Consultancy", "Professional consultancy services by Muhammad Jamil: Horizon Europe and international proposal writing, LLM and RAG solutions, computer vision, healthcare AI, security for connected systems, web and mobile development, MLOps and training."),
+  page("/consultancy", Consultancy, "Consulting", "Professional consultancy services by Muhammad Jamil: Horizon Europe and international proposal writing, LLM and RAG solutions, computer vision, healthcare AI, security for connected systems, web and mobile development, MLOps and training."),
   page("/research", Research, "Research", "Grants and a searchable list of Muhammad Jamil's journal articles, conference papers and work under review, with BibTeX export."),
   page("/teaching", Teaching, "Teaching", "Courses, teaching methodology, supervised final-year projects and academic service of Muhammad Jamil."),
   page("/development", Development, "Development", "Software products and client work developed by Muhammad Jamil with Laravel, Flutter and REST APIs."),
@@ -33,7 +33,7 @@ export function makeRouter() {
       // links from before the clean URLs
       { path: "/index.html", redirect: to => ({ path: "/", query: to.query, hash: to.hash }) },
       { path: "/:name([a-z]+).html", redirect: to => ({ path: `/${to.params.name}`, query: to.query, hash: to.hash }) },
-      { path: "/:rest(.*)*", component: NotFound, meta: { title: `Page not found | ${NAME}`, description: "Page not found." } },
+      { path: "/:rest(.*)*", component: NotFound, meta: { title: `Page Not Found | ${NAME}`, description: "Page not found." } },
     ],
     scrollBehavior(to, from, saved) {
       if (saved) return { ...saved, behavior: "instant" };

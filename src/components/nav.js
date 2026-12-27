@@ -1,2 +1,1 @@
-export const NAV_LEFT = [["/", "Home"], ["/about", "About"], ["/blog", "Blog"], ["/consultancy", "Consultancy"]];
-export const NAV_RIGHT = [["/research", "Research"], ["/teaching", "Teaching"], ["/development", "Development"]];
+export const NAV = [["/about", "About"], ["/research", "Research"], ["/development", "Development"], ["/teaching", "Teaching"], ["/consultancy", "Consulting"], ["/blog", "Blog"]];

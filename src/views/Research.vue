@@ -7,16 +7,13 @@ import { norm, tokens } from "../lib/text.js";
 import { reducedMotion, toast } from "../lib/ui.js";
 import PageHero from "../components/PageHero.vue";
 import PaperItem from "../components/PaperItem.vue";
-import SectionHead from "../components/SectionHead.vue";
-import StatTiles from "../components/StatTiles.vue";
+import PageSection from "../components/PageSection.vue";
 
 const route = useRoute(), router = useRouter(), tools = ref(null), input = ref(null);
 const count = f => pubs.filter(f).length;
-const stats = [
-  { value: published.length, label: "Published" }, { value: q1Count, label: "SCIE-Q1" }, { value: totalIF, label: "Cumulative IF" },
-  { value: count(p => p.type !== "thesis" && isFirstAuthor(p)), label: "First-author" }, { value: count(p => p.type === "review"), label: "Under review" },
-];
-const types = [["all", "All"], ["journal", "Journals"], ["conference", "Conferences"], ["review", "Under review"], ["thesis", "Thesis"]].map(([key, name]) => ({ key, name, n: count(p => key === "all" || p.type === key) }));
+const first = count(p => p.type !== "thesis" && isFirstAuthor(p)), waiting = count(p => p.type === "review");
+const summary = `${published.length} published papers, ${q1Count} of them in SCIE-Q1 journals, with a cumulative impact factor of ${totalIF}. I'm first author on ${first} of my papers, and ${waiting} are currently under review.`;
+const types = [["all", "All"], ["journal", "Journals"], ["conference", "Conferences"], ["review", "Under Review"], ["thesis", "Thesis"]].map(([key, name]) => ({ key, name, n: count(p => key === "all" || p.type === key) }));
 const topics = [...new Set(pubs.flatMap(p => p.tags || []))].map(name => ({ name, n: count(p => p.tags?.includes(name)) })).sort((a, b) => b.n - a.n);
 const years = [...new Set(pubs.map(p => p.year))].sort().map(year => {
   const n = t => count(p => p.year === year && t.includes(p.type));
@@ -54,9 +51,9 @@ const list = computed(() => pubs.filter(p =>
 // papers in order, with a year heading before each new year
 const rows = computed(() => list.value.flatMap((p, i) => {
   const heading = f.sort !== "if" && p.year !== list.value[i - 1]?.year;
-  return [...(heading ? [{ year: p.year, n: list.value.filter(x => x.year === p.year).length }] : []), { p, n: i + 1 }];
+  return [...(heading ? [{ year: p.year }] : []), { p }];
 }));
-const active = computed(() => [f.q && `“${f.q}”`, f.type !== "all" && typeLabel[f.type], f.topic && `#${f.topic}`, f.year, f.q1 && "Q1 only", f.first && "First author"].filter(Boolean));
+const active = computed(() => [f.q && `“${f.q}”`, f.type !== "all" && typeLabel[f.type], f.topic, f.year, f.q1 && "Q1 Only", f.first && "First Author"].filter(Boolean));
 
 const toTools = () => tools.value.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth" });
 const pickYear = y => { f.year = f.year === String(y) ? "" : String(y); toTools(); };
@@ -70,56 +67,39 @@ function exportBib() {
 </script>
 
 <template>
-  <PageHero :title="D.pubPage.title" :lead="D.pubPage.lead" crumb="Research"><StatTiles :items="stats" /></PageHero>
+  <PageHero :title="D.pubPage.title" :lead="D.pubPage.lead"><p class="lead lead--2">{{ summary }}</p></PageHero>
 
-  <section id="grants" class="section section--tight"><div class="wrap">
-    <SectionHead title="Funded and accepted projects" blurb="International, national and university research projects." />
-    <div class="grants">
-      <article v-for="(g, i) in D.grants" :key="g.code" v-rv class="rv grant" :style="{ '--d': `${(i % 2) * 0.08}s` }">
-        <div class="grant__top"><span class="mono">{{ g.code }}</span><span class="mono">{{ g.period }}</span></div>
-        <h3>{{ g.title }}</h3><p>{{ g.text }}</p>
-        <div class="grant__foot"><b>{{ g.role }}</b><span>{{ g.funder }}</span><span>{{ g.amount }}</span></div>
-      </article>
-    </div>
-  </div></section>
+  <PageSection id="grants" title="Funded Projects">
+    <ul class="rows"><li v-for="g in D.grants" :key="g.code" class="row"><span class="row__side">{{ g.period }}</span><div><h3>{{ g.title }}</h3><p class="row__org">{{ g.role }}. {{ g.funder }}.</p><p v-if="g.text">{{ g.text }}</p><p>{{ g.amount }}</p></div></li></ul>
+  </PageSection>
 
-  <section id="publications" class="section"><div class="wrap">
-    <SectionHead title="Publications" blurb="Search, filter by topic or year, and copy a citation or BibTeX in one click." />
-    <div v-rv class="rv chart" :class="{ 'has-year': f.year }">
+  <PageSection id="publications" title="Publications" stacked>
+    <div class="chart" :class="{ 'has-year': f.year }">
       <div class="chart__bars">
         <button v-for="y in years" :key="y.year" class="chart__col" :class="{ 'is-on': f.year === String(y.year) }" :aria-label="`${y.year}: ${y.total} papers`" :title="`${y.year}: ${y.j} journal, ${y.c} conference, ${y.r} other`" @click="pickYear(y.year)">
-          <span class="chart__stack" :style="{ height: `${(y.total / tallest) * 100}%` }"><template v-for="k in ['r', 'c', 'j']" :key="k"><i v-if="y[k]" :class="k" :style="{ flex: y[k] }"></i></template></span>
-          <b>{{ y.total }}</b><span class="mono">{{ y.year }}</span>
+          <b>{{ y.total }}</b><span class="chart__stack" :style="{ height: `${(y.total / tallest) * 100}%` }"><template v-for="k in ['r', 'c', 'j']" :key="k"><i v-if="y[k]" :class="k" :style="{ flex: y[k] }"></i></template></span><span>{{ y.year }}</span>
         </button>
       </div>
-      <div class="chart__key mono"><span><i class="j"></i>Journal</span><span><i class="c"></i>Conference</span><span><i class="r"></i>Review / thesis</span><span class="chart__hint">Click a year to filter</span></div>
+      <div class="chart__key"><span><i class="j"></i>Journal</span><span><i class="c"></i>Conference</span><span><i class="r"></i>Under Review or Thesis</span></div>
     </div>
-    <div ref="tools" v-rv class="rv ptools">
-      <div class="ptools__row">
-        <label class="search search--big"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-          <input id="pubSearch" ref="input" v-model.trim="f.q" type="search" placeholder="Search title, author, venue, DOI or topic" aria-label="Search publications" autocomplete="off" spellcheck="false" @keydown.esc="f.q = ''" />
-          <kbd class="mono">/</kbd>
-          <button v-if="f.q" class="search__x" type="button" aria-label="Clear search" @click="f.q = ''; input.focus()">×</button>
-        </label>
-        <div class="seg" role="group" aria-label="Publication type"><button v-for="t in types" :key="t.key" class="seg__b" :class="{ 'is-on': f.type === t.key }" :aria-pressed="f.type === t.key" @click="f.type = t.key">{{ t.name }}<sup>{{ t.n }}</sup></button></div>
+    <div ref="tools" class="tools">
+      <input id="pubSearch" ref="input" v-model.trim="f.q" type="search" placeholder="Search Title, Author, Venue, DOI or Topic" aria-label="Search publications" autocomplete="off" spellcheck="false" @keydown.esc="f.q = ''" />
+      <div class="tabs" role="group" aria-label="Publication type"><button v-for="t in types" :key="t.key" class="tabs__b" :aria-pressed="f.type === t.key" @click="f.type = t.key">{{ t.name }} ({{ t.n }})</button></div>
+      <div class="tools__row">
+        <label>Topic <select id="topic" v-model="f.topic"><option value="">All</option><option v-for="t in topics" :key="t.name" :value="t.name">{{ t.name }} ({{ t.n }})</option></select></label>
+        <label>Sort <select v-model="f.sort"><option value="new">Newest First</option><option value="old">Oldest First</option><option value="if">Impact Factor</option></select></label>
+        <label><input id="onlyQ1" v-model="f.q1" type="checkbox" /> Q1 Only</label>
+        <label><input v-model="f.first" type="checkbox" /> First Author</label>
       </div>
-      <div class="chips chips--scroll" role="group" aria-label="Topics"><button class="chip" :class="{ 'is-on': !f.topic }" @click="f.topic = ''">All topics</button><button v-for="t in topics" :key="t.name" class="chip" :class="{ 'is-on': f.topic === t.name }" @click="f.topic = t.name">{{ t.name }} <sup>{{ t.n }}</sup></button></div>
-      <div class="ptools__row ptools__row--3">
-        <div class="toggles">
-          <button class="tgl" :aria-pressed="f.q1" @click="f.q1 = !f.q1"><i></i>Q1 only</button>
-          <button class="tgl" :aria-pressed="f.first" @click="f.first = !f.first"><i></i>First author</button>
-          <label class="sel"><span class="mono">Sort</span><select v-model="f.sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="if">Impact factor</option></select></label>
-        </div>
-        <div class="ptools__right"><span id="pubCount" class="mono" aria-live="polite">Showing {{ list.length }} of {{ pubs.length }}</span><button class="btn btn--ghost btn--sm" @click="exportBib">Export .bib <span class="arr">↓</span></button></div>
-      </div>
-      <div v-if="active.length" class="pactive"><span class="mono">Filters:</span><span v-for="a in active" :key="a" class="tag">{{ a }}</span><button class="link-btn" @click="reset">Reset all</button></div>
+      <div class="tools__row tools__row--count"><span id="pubCount" aria-live="polite">Showing {{ list.length }} of {{ pubs.length }}</span><button class="linkbtn" @click="exportBib">Export as BibTeX</button>
+        <span v-if="active.length" class="pactive">Filtered by {{ active.join(", ") }} <button class="linkbtn" @click="reset">Clear Filters</button></span></div>
     </div>
     <ol class="plist">
       <template v-for="r in rows" :key="r.p ? r.p.id : r.year">
-        <PaperItem v-if="r.p" :p="r.p" :n="r.n" :tokens="toks" @topic="pickTopic" />
-        <li v-else class="pyear"><span>{{ r.year }}</span><i></i><span class="mono">{{ r.n }} item{{ r.n > 1 ? "s" : "" }}</span></li>
+        <PaperItem v-if="r.p" :p="r.p" :tokens="toks" @topic="pickTopic" />
+        <li v-else class="pyear">{{ r.year }}</li>
       </template>
     </ol>
-    <div v-if="!list.length" class="empty"><p class="h-md">Nothing matches those filters.</p><button class="btn btn--cy btn--sm" @click="reset">Reset filters</button></div>
-  </div></section>
+    <p v-if="!list.length">No papers match those filters.</p>
+  </PageSection>
 </template>

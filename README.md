@@ -19,7 +19,7 @@ npm run preview   # serve the production build
 |---|---|
 | `src/content.js` | All text: bio, papers, grants, services, courses, posts |
 | `src/views/` | One file per page |
-| `src/components/` | Shared parts: navigation, search, paper map, career map, carousel |
+| `src/components/` | Shared parts: navigation, search, page sections, paper list |
 | `src/lib/` | Search, citations and other shared logic |
 | `src/router.js` | Page addresses, titles and descriptions |
 | `src/style.css` | Design: colours, type and layout |
@@ -34,11 +34,12 @@ npm run preview   # serve the production build
 - **Add a paper:** add an entry to `publications: [...]`.
   - `type` is `journal`, `conference`, `review` or `thesis`.
   - Optional fields: `q: "Q1"` (Web of Science quartile), `ifv` (impact factor), `doi` or `url`, `award`, `status` (for papers under review), `tags`.
-  - Add `card: {...}` to feature the paper on the home page.
+  - Add `card: true` to feature the paper on the home page.
   - The counts, chart, impact-factor total, search and BibTeX all update by themselves.
 - **Totals:** write `%IF%` and `%Q1%` in any text to insert the cumulative impact factor and the number of Q1 papers, counted from `publications`.
 - **Photo:** `public/assets/images/profile.jpg` (4:5). **CV:** `public/assets/cv.pdf`. **Favicons:** `public/assets/images/favicon/`.
-- **Colour:** change `--cy`, `--cy-deep` and `--cy-bright` at the top of `src/style.css`. The navy bands (`.hero, .phero, .now`) have their own set just below.
+- **Colour:** change `--accent` at the top of `src/style.css`. Dark mode has its own set just below.
+- **Style:** keep it plain. Headings, buttons, links, labels and short descriptions use title case, with small words such as "and", "or", "of" and "for" in lowercase; full sentences and published paper titles stay as they are. Links are underlined text, there is one solid button style, and headings, buttons and lists have no arrows, badges, numbering or entrance animations.
 
 ## Search
 
