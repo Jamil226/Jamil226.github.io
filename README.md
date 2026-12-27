@@ -6,10 +6,10 @@ A static, multi-page portfolio that runs on GitHub Pages as-is. It needs no buil
 
 | File | What's on it |
 |---|---|
-| `index.html` | **Home**: hero, impact stats, featured papers, AIDCARE panel, research areas, latest blog posts, contact |
+| `index.html` | **Home**: hero with a live map of every paper, key facts, expertise, funded projects, featured papers, AIDCARE panel, research areas, latest updates, contact |
 | `about.html` | **About**: bio, experience map, education, honours, skills, languages and certifications |
-| `blog.html` | **Blog**: posts with tag filters; posts that have a `body` get their own page at `blog.html?p=<id>` |
-| `consultancy.html` | **Consultancy**: eight professional services, each linked to supporting papers or products, plus process, ways to engage and sectors |
+| `blog.html` | **Blog**: posts with tag filters; posts that have a `body` get their own page at `/blog?p=<id>` |
+| `consultancy.html` | **Consultancy**: nine professional services, each linked to supporting papers or products, plus process, ways to engage and sectors |
 | `research.html` | **Research**: funded grants, then every paper with search, filters, a year chart, APA citation, BibTeX and `.bib` export |
 | `teaching.html` | **Teaching**: courses with GitHub repos, teaching methodology, supervised final-year projects and committees |
 | `development.html` | **Development**: AIDCare and the other featured software products, plus client websites |
@@ -18,6 +18,12 @@ A static, multi-page portfolio that runs on GitHub Pages as-is. It needs no buil
 Navbar: Home · About · Blog · Consultancy | logo | Research · Teaching · Development · Let's talk
 
 Services on the Consultancy page are in `services: [...]` in `data.js`.
+
+## Clean URLs
+
+Moving between pages is quick because each page asks the browser to preload a link when you hover it, then cross-fades to it. Browsers without support just navigate normally.
+
+Pages are linked without the extension (`/about`, not `/about.html`). GitHub Pages serves `about.html` at `/about` by itself, so the files keep their `.html` names. In `data.js`, write links as `research#p-<id>` or `development#products`. Don't add a trailing slash: `/about/` is a 404.
 
 ## Editing content
 
@@ -29,22 +35,25 @@ Services on the Consultancy page are in `services: [...]` in `data.js`.
   - Optional fields: `q: "Q1"`, `ifv` (impact factor), `doi` or `url`, `award`, `status` (for papers under review), `tags`.
   - Add `card: {...}` to feature the paper on the home page.
   - The counts, chart, impact-factor total, search and BibTeX all update by themselves.
-- **Headline formatting:** use `*word*` for serif italic, `{word}` for a highlight block, and `_words_` for a hand-drawn underline.
+- **Headline formatting:** `{word}` puts a highlight block behind a word.
+- **Totals:** write `%IF%` and `%Q1%` in any text to insert the cumulative impact factor and the number of Q1 papers, counted from `publications`.
 - **Photo:** `assets/images/profile.jpg` (4:5). **CV:** `assets/cv.pdf`. **Favicons:** `assets/images/favicon/`.
-- **Colour:** change `--cy` at the top of `assets/css/style.css`.
+- **Colour:** change `--cy`, `--cy-deep` and `--cy-bright` at the top of `assets/css/style.css`. The navy bands (`.hero, .phero, .now`) have their own set just below.
 
 ## Search
 
 - Press **⌘K / Ctrl K**, or click the magnifier, to search the whole site. It covers papers, grants, development projects, courses, student projects, skills, honours and blog posts.
 - Matching ignores accents, so "dogru" finds "Doğru".
-- On the Research page, **/** focuses the paper search. Filters are kept in the URL, so links like `research.html?topic=LLM&q1=1` can be shared.
+- On the Research page, **/** focuses the paper search. Filters are kept in the URL, so links like `/research?topic=LLM&q1=1` can be shared.
 
 ## Preview locally
 
 ```bash
-python3 -m http.server 8000
-# open http://localhost:8000
+npx serve
+# open http://localhost:3000
 ```
+
+Use `npx serve` rather than `python3 -m http.server`: Python's server doesn't resolve `/about` to `about.html`, and neither does opening the files directly.
 
 ## Deploy to GitHub Pages
 

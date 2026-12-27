@@ -18,9 +18,8 @@ window.UI = (function () {
   const pad2 = n => String(n).padStart(2, "0");
 
   const rich = s => esc(s)
-    .replace(/\*([^*]+)\*/g, '<em class="it">$1</em>')
-    .replace(/\{([^}]+)\}/g, '<span class="hl">$1</span>')
-    .replace(/_([^_]+)_/g, '<span class="ul">$1<svg viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><use href="#squiggle"/></svg></span>');
+    .replace(/\*([^*]+)\*/g, "$1")
+    .replace(/\{([^}]+)\}/g, '<span class="hl">$1</span>');
   const set = (id, html) => { const el = typeof id === "string" ? document.getElementById(id) : id; if (el) el.innerHTML = html; return el; };
   const txt = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; return el; };
 
@@ -30,9 +29,14 @@ window.UI = (function () {
   const pubIsFirst = p => p.first != null ? p.first : isMe(p.authors.split(",")[0]);
   const typeLabel = { journal: "Journal", conference: "Conference", review: "Under review", thesis: "Thesis" };
 
+  /* ---------- clean URLs ---------- */
+  /* GitHub Pages serves about.html at /about; tidy the address bar for old .html links */
+  if (/^https?:$/.test(location.protocol) && /\.html$/.test(location.pathname) && page !== "404")
+    history.replaceState(null, "", location.pathname.replace(/(index)?\.html$/, "") + location.search + location.hash);
+
   /* ---------- layout ---------- */
-  const NAV_L = [["index.html", "Home", "home"], ["about.html", "About", "about"], ["blog.html", "Blog", "blog"], ["consultancy.html", "Consultancy", "consultancy"]];
-  const NAV_R = [["research.html", "Research", "research"], ["teaching.html", "Teaching", "teaching"], ["development.html", "Development", "development"]];
+  const NAV_L = [["./", "Home", "home"], ["about", "About", "about"], ["blog", "Blog", "blog"], ["consultancy", "Consultancy", "consultancy"]];
+  const NAV_R = [["research", "Research", "research"], ["teaching", "Teaching", "teaching"], ["development", "Development", "development"]];
   const navLink = ([h, l, k]) => `<a href="${h}"${k === page ? ' class="is-active" aria-current="page"' : ""}>${l}</a>`;
   const parts = P.name.split(" ");
 
@@ -40,17 +44,16 @@ window.UI = (function () {
     document.body.insertAdjacentHTML("afterbegin", `
       <a class="skip" href="#main">Skip to content</a>
       <div class="progress" id="progress"></div>
-      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="squiggle" d="M3 9 C 40 3, 90 4, 140 6 S 240 10, 297 4" /></defs></svg>
       <header class="nav" id="nav">
         <nav class="nav__side nav__side--l" aria-label="Primary">${NAV_L.map(navLink).join("")}</nav>
-        <a href="index.html" class="nav__logo" aria-label="${esc(P.name)}, home">
+        <a href="./" class="nav__logo" aria-label="${esc(P.name)}, home">
           <span class="logo-mark">${esc(P.initials)}</span>
           <span class="nav__name">${esc(parts.slice(0, -1).join(" "))} <b>${esc(parts[parts.length - 1])}</b></span>
         </a>
         <div class="nav__right">
           <nav class="nav__side nav__side--r" aria-label="Secondary">${NAV_R.map(navLink).join("")}</nav>
           <div class="nav__actions">
-            <a href="index.html#contact" class="btn btn--cy btn--sm nav__cta">Let's talk <span class="arr">↗</span></a>
+            <a href="./#contact" class="btn btn--cy btn--sm nav__cta">Let's talk <span class="arr">↗</span></a>
             <button class="iconbtn" id="cmdOpen" aria-label="Search the site (Ctrl K)" title="Search  ⌘K">
               <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             </button>
@@ -64,17 +67,17 @@ window.UI = (function () {
       </header>
       <div class="mnav" id="mnav">
         ${[...NAV_L, ...NAV_R].map(navLink).join("")}
-        <a href="index.html#contact" class="mnav__cta">Let's talk ↗</a>
+        <a href="./#contact" class="mnav__cta">Let's talk ↗</a>
       </div>`);
 
     const year = new Date().getFullYear();
     document.body.insertAdjacentHTML("beforeend", `
       <footer class="footer">
         <div class="wrap">
-          <div class="fcta">
-            <div><p class="label">Let's work together</p><p class="fcta__t">Have a project, a paper or a <em class="it">question?</em></p></div>
+          ${page === "home" || page === "consultancy" ? "" : `<div class="fcta">
+            <p class="fcta__t">Have a proposal, project or paper in mind?</p>
             <a class="btn btn--cy btn--lg" href="mailto:${esc(P.email)}">${esc(P.email)} <span class="arr">↗</span></a>
-          </div>
+          </div>`}
           <div class="fcols">
             <div><h4 class="mono">Pages</h4>${[...NAV_L, ...NAV_R].map(l => `<a href="${l[0]}">${l[1]}</a>`).join("")}</div>
             <div><h4 class="mono">Profiles</h4>${P.socials.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ↗</a>`).join("")}</div>
@@ -102,23 +105,23 @@ window.UI = (function () {
   let INDEX = [];
   function buildIndex() {
     const add = (type, title, sub, url, extra = "", weight = 0) => INDEX.push({ type, title, sub, url, weight, hay: norm([title, sub, extra].join(" ")), tnorm: norm(title) });
-    [["index.html", "Home"], ["about.html", "About & CV"], ["blog.html", "Blog"], ["research.html", "Research & publications"], ["development.html", "Development"], ["teaching.html", "Teaching"], ["consultancy.html", "Consultancy & services"], ["research.html#grants", "Grants & funding"], ["index.html#contact", "Contact"]]
+    [["./", "Home"], ["about", "About & CV"], ["blog", "Blog"], ["research", "Research & publications"], ["development", "Development"], ["teaching", "Teaching"], ["consultancy", "Consultancy & services"], ["research#grants", "Grants & funding"], ["./#contact", "Contact"]]
       .forEach(([u, t]) => add("Page", t, "", u, t === "Contact" ? `${P.email} ${P.location} ${P.affiliation} email` : t === "About & CV" ? P.bio.join(" ") : "", 3));
-    pubs.forEach(p => add(p.type === "review" ? "Under review" : typeLabel[p.type], p.title, `${p.venue} · ${p.year}`, `research.html#p-${p.id}`, `${p.authors} ${(p.tags || []).join(" ")} ${p.details || ""} ${p.doi || ""} ${p.award || ""} ${p.q || ""}`, 2));
-    D.areas.items.forEach(a => add("Research area", a.title, a.text, a.match.length ? `research.html?topic=${encodeURIComponent(a.match[0])}` : "index.html#areas", a.match.join(" "), 1));
-    D.grants.forEach(g => add("Grant", g.title, `${g.code} · ${g.amount}`, "research.html#grants", `${g.funder} ${g.role} ${g.text}`, 1));
-    D.products.forEach(p => add("Development", p.name, p.field, "development.html#products", p.blurb));
-    D.clients.forEach(c => add("Client", c.name, c.what, "development.html#clients", c.url));
-    D.courses.forEach(c => add("Course", c.title, `${c.where} · ${c.when}`, "teaching.html#courses", `${c.sub} ${c.text} ${c.repos.map(r => r.label).join(" ")}`));
-    D.fyps.forEach(f => add("Student project", f.name, f.what, "teaching.html#fyps", f.kind));
-    D.committees.forEach(c => add("Committee", c.name, `${c.role} · ${c.level}`, "teaching.html#committees"));
-    D.services.forEach(v => add("Service", v.title, "Consultancy", "consultancy.html#services", `${v.text} ${v.deliver.join(" ")}`, 2));
-    D.experience.forEach(e => add("Experience", e.role, `${e.org} · ${e.period}`, "about.html#journey", e.points.join(" ")));
-    D.education.forEach(e => add("Education", e.degree, `${e.school} · ${e.years}`, "about.html#education", `${e.note} ${e.detail}`));
-    D.honors.forEach(h => add("Honour", h.title, `${h.org} · ${h.year}`, "about.html#honors", h.text));
-    D.skills.forEach(s => s.items.forEach(i => add("Skill", i, s.group, "about.html#skills")));
-    D.certifications.forEach(c => add("Certification", c.group, c.when, "about.html#certifications", c.items));
-    D.posts.forEach(n => add("Blog", n.title, `${n.tag} · ${n.date}`, n.body ? `blog.html?p=${encodeURIComponent(n.id)}` : `blog.html#b-${n.id}`, `${n.summary || ""} ${(n.body || []).join(" ")}`));
+    pubs.forEach(p => add(p.type === "review" ? "Under review" : typeLabel[p.type], p.title, `${p.venue} · ${p.year}`, `research#p-${p.id}`, `${p.authors} ${(p.tags || []).join(" ")} ${p.details || ""} ${p.doi || ""} ${p.award || ""} ${p.q || ""}`, 2));
+    D.areas.items.forEach(a => add("Research area", a.title, a.text, a.match.length ? `research?topic=${encodeURIComponent(a.match[0])}` : "./#areas", a.match.join(" "), 1));
+    D.grants.forEach(g => add("Grant", g.title, g.code, "research#grants", `${g.funder} ${g.role} ${g.text}`, 1));
+    D.products.forEach(p => add("Development", p.name, p.field, "development#products", p.blurb));
+    D.clients.forEach(c => add("Client", c.name, c.what, "development#clients", c.url));
+    D.courses.forEach(c => add("Course", c.title, `${c.where} · ${c.when}`, "teaching#courses", `${c.sub} ${c.text} ${c.repos.map(r => r.label).join(" ")}`));
+    D.fyps.forEach(f => add("Student project", f.name, f.what, "teaching#fyps", f.kind));
+    D.committees.forEach(c => add("Committee", c.name, `${c.role} · ${c.level}`, "teaching#committees"));
+    D.services.forEach(v => add("Service", v.title, "Consultancy", "consultancy#services", `${v.text} ${v.deliver.join(" ")}`, 2));
+    D.experience.forEach(e => add("Experience", e.role, `${e.org} · ${e.period}`, "about#journey", e.points.join(" ")));
+    D.education.forEach(e => add("Education", e.degree, `${e.school} · ${e.years}`, "about#education", `${e.note} ${e.detail}`));
+    D.honors.forEach(h => add("Honour", h.title, `${h.org} · ${h.year}`, "about#honors", h.text));
+    D.skills.forEach(s => s.items.forEach(i => add("Skill", i, s.group, "about#skills")));
+    D.certifications.forEach(c => add("Certification", c.group, c.when, "about#certifications", c.items));
+    D.posts.forEach(n => add("Blog", n.title, `${n.tag} · ${n.date}`, n.body ? `blog?p=${encodeURIComponent(n.id)}` : `blog#b-${n.id}`, `${n.summary || ""} ${(n.body || []).join(" ")}`));
     P.socials.forEach(s => add("Profile", s.label, s.url.replace(/^https?:\/\//, ""), s.url));
     add("Action", "Download CV", "PDF", P.cv, "resume curriculum vitae", 2);
     add("Action", "Copy email address", P.email, "#copy-email", "contact mail", 2);
@@ -173,7 +176,7 @@ window.UI = (function () {
       if (it.url === "#toggle-theme") return toggleTheme();
       navigate(it.url);
     };
-    const searchAll = () => { close(); location.href = "research.html?q=" + encodeURIComponent(input.value.trim()); };
+    const searchAll = () => { close(); location.href = "research?q=" + encodeURIComponent(input.value.trim()); };
 
     $("#cmdOpen").addEventListener("click", () => open());
     $$("[data-open-search]").forEach(b => b.addEventListener("click", () => open()));
@@ -204,12 +207,15 @@ window.UI = (function () {
     return { open };
   }
 
+  /* "./", "/index.html" -> "" ; "about", "/about.html" -> "about" */
+  const pageName = p => p.split("/").pop().replace(/\.html$/, "").replace(/^index$/, "");
+
   /* go to url; if it's an anchor on this page, scroll + flash */
   function navigate(url) {
     if (/^https?:|\.pdf$/.test(url)) { window.open(url, "_blank", "noopener"); return; }
     const [path, hash] = url.split("#");
-    const here = location.pathname.split("/").pop() || "index.html";
-    if ((path || "index.html") === here && hash) { history.replaceState(null, "", "#" + hash); focusTarget(hash); }
+    const here = pageName(location.pathname);
+    if (pageName(path) === here && hash) { history.replaceState(null, "", "#" + hash); focusTarget(hash); }
     else location.href = url;
   }
   function focusTarget(id) {

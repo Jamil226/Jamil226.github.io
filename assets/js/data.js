@@ -3,8 +3,7 @@
    Source: Muhammad Jamil's CV (cv/cv_standalone.tex, cv/Muhammad Jamil - CV.docx).
 
    Inline formatting for headline strings:
-     *word*   → serif italic        {word} → highlight block
-     _words_  → hand-drawn underline
+     {word} → highlight block
    ========================================================================= */
 
 window.PORTFOLIO = {
@@ -25,25 +24,14 @@ window.PORTFOLIO = {
     role: "Technical Coordinator & Project Lead",
     affiliation: "WINS Research Center, Kocaeli University",
 
-    kicker: "AI engineer + researcher",
-    proof: "10 SCIE-Q1 papers · Σ IF 57.5",
-    countries: ["TR", "PK", "UK", "US", "AE", "OM"],
-    countriesNote: "8+ years · 1,000+ mentored",
-    heroTitle: ["I build AI you", "can {trust}."],
-    heroSub: "Doctoral researcher at Kocaeli University's WINS Center. I build",
-    rotating: ["medical LLMs", "RAG pipelines", "food-recognition models", "zero-trust frameworks", "Flutter & Laravel apps"],
-    heroSubEnd: "for real-world use.",
-    handNote: "hi, that's me!",
-    floating: [
-      { badge: "AI", title: "AIDCARE", sub: "TÜSEB grant · 20M TL", side: "left" },
-      { badge: "13", title: "Zero Trust VANET", sub: "IEEE Wireless Comm. · IF 13.4", side: "right" },
-      { badge: "★", title: "Best Paper Award", sub: "EEPES 2026", side: "left2" },
-    ],
+    heroTitle: ["Trustworthy healthcare AI, from proposal to product."],
+    heroSub: "I'm Muhammad Jamil, an AI engineer, project lead and doctoral researcher at Kocaeli University. I write the proposals, lead the research and build the software.",
 
     bio: [
-      "I'm an AI engineer, software developer and doctoral researcher in Computer Engineering at Kocaeli University. At the university's Wireless Information and Intelligence Systems (WINS) Research Center I'm Technical Coordinator of AIDCARE, an AI-assisted diabetes care project funded by the Turkish Health Institutes Presidency (TÜSEB).",
-      "My work spans generative AI and large language models, multimodal AI, mHealth, digital twins, privacy-preserving AI, zero-trust architectures and secure V2X communication for intelligent transportation systems. My publications have a cumulative impact factor of 57.5, including 10 SCIE-Q1 journal articles.",
-      "Since 2021 I've also been a Senior AI Engineer at Facile Solutions (Birmingham, UK), building enterprise products for hospitals, schools and retail. Before Kocaeli I was a Lecturer at COMSATS University Islamabad and a Software Engineer (BPS-17) at Pakistan's Federal Directorate of Education; earlier in industry I worked as a Data Engineer at EPOS Now and a Software Developer at e-Till Solutions in the UK, and I've delivered applications for clients in the UK, the USA, the UAE, Oman, the EU and Pakistan. Along the way I've mentored more than 1,000 students and professionals.",
+      "I'm an AI engineer, project lead and doctoral researcher in Computer Engineering at Kocaeli University. At the university's Wireless Information and Intelligence Systems (WINS) Research Center I'm Technical Coordinator of AIDCARE, an AI-assisted diabetes care project funded by the Turkish Health Institutes Presidency (TÜSEB).",
+      "I also write research proposals, with particular expertise in the Horizon Europe Health cluster. My Saudi Basic Science (SBS) project, worth SAR 2 million, was accepted by Saudi Arabia's Research, Development and Innovation Authority (RDIA).",
+      "My work spans generative AI and large language models, multimodal AI, mHealth, digital twins, privacy-preserving AI, zero-trust architectures and secure V2X communication for intelligent transportation systems. My publications have a cumulative impact factor of %IF%, including %Q1% SCIE-Q1 journal articles.",
+      "Since 2021 I've also been a Senior AI Engineer at Facile Solutions (Birmingham, UK), building enterprise products for hospitals, schools and retail. Before Kocaeli I was a Lecturer at COMSATS University Islamabad and a Software Engineer (BPS-17) at Pakistan's Federal Directorate of Education; earlier in industry I worked as a Data Engineer at EPOS Now and a Software Developer at e-Till Solutions in the UK, and I've delivered nearly £1 million of software development work for clients in the UK, the USA, the UAE, Oman, the EU and Pakistan. Along the way I've mentored more than 1,000 students and professionals.",
     ],
 
     socials: [
@@ -58,41 +46,48 @@ window.PORTFOLIO = {
   },
 
   /* ---------------- HOME ---------------- */
-  why: {
-    label: "Why work with me",
-    title: "I take AI from _first paper_ to *working software.* Research and engineering, same person.",
-  },
-  stats: [
-    { value: 57.5, decimals: 1, suffix: "IF", title: "Cumulative impact factor.", sub: "56.9 of it across 10 SCIE-Q1 journal articles.", viz: "bars" },
-    { value: 13.4, decimals: 1, suffix: "IF", title: "Highest single venue.", sub: "IEEE Wireless Communications: Zero Trust 5G VANET.", viz: "segments" },
-    { value: 20, suffix: "M TL", title: "National grant I coordinate.", sub: "TÜSEB AIDCARE, plus two 250K TL KOU-BAP grants as technical lead.", viz: "ring", parts: 3 },
-    { value: 1000, suffix: "+", title: "Students & professionals mentored.", sub: "14+ final-year projects supervised at COMSATS.", viz: "dots", items: ["AI", "Web", "App", "FYP"] },
+  facts: [
+    { value: "%IF%", text: "cumulative impact factor, with %Q1% SCIE-Q1 journal articles" },
+    { value: "SAR 2M", text: "Saudi Basic Science (SBS) project accepted by RDIA" },
+    { value: "Nearly £1M", text: "in software development work for international clients" },
+    { value: "8+ years", text: "building AI and software for healthcare, education and retail" },
   ],
-  featured: { label: "Selected publications", title: "Papers I'm *proud of.*" },
+  expertise: {
+    title: "What I bring to a project",
+    items: [
+      { title: "Research funding and proposals", text: "I write proposals for the Horizon Europe Health cluster and for national research calls, and I coordinate projects once they are funded.",
+        points: ["Horizon Europe Health cluster", "RDIA Saudi Basic Science (SBS)", "TÜSEB and university research grants"], link: { label: "Proposal services", href: "consultancy#services" } },
+      { title: "Healthcare AI research", text: "I design medical language models that cite their sources and vision models that estimate nutrition from a photo, working with clinicians.",
+        points: ["Clinical decision support", "Diabetes care and nutrition", "Medical imaging"], link: { label: "Read the papers", href: "research" } },
+      { title: "Software engineering", text: "I build and deploy complete products: hospital systems, learning platforms, point of sale and mobile apps.",
+        points: ["20+ commercial applications", "Laravel, Flutter and Azure", "Clients in the UK, USA, UAE, Oman and EU"], link: { label: "See the products", href: "development" } },
+    ],
+  },
+  funding: { title: "Funded and accepted projects" },
+  featured: { title: "Selected publications" },
 
   now: {
-    label: "Right now",
-    title: "Leading AI for *diabetes care* at Kocaeli University.",
-    text: "As Technical Coordinator of AIDCARE (TÜSEB Grant No. 33987, 20M TL), I direct the project's AI research architecture: multi-source RAG LLM pipelines and hybrid vision–language and CNN–MLLM models for clinical decision support and image-based nutrition estimation, working alongside clinicians.",
-    primary: { label: "Explore my research", href: "research.html" },
+    title: "Leading the AI behind AIDCARE",
+    text: "As Technical Coordinator at the WINS Research Center, I direct the AI architecture of this national diabetes care project, funded by the Turkish Health Institutes Presidency (TÜSEB). The team combines source-grounded language models with image-based nutrition estimation, alongside clinicians.",
+    primary: { label: "Explore my research", href: "research" },
     secondary: { label: "Read AIDCare in Nutrients", href: "https://doi.org/10.3390/nu18203353" },
-    footnote: "WINS Research Center · Kocaeli University · İzmit, Turkey",
+    // each tab: the steps of one line of work, last step = the outcome
     tabs: [
-      { name: "Nutrition", file: "nutrition estimation", caption: "**Meal to nutrients.** Confidence-aware vision–language and CNN–MLLM models (Nutrients 2026).",
-        lines: ["$ analyse meal-photo", "› food recognition (vision–language)", "› volume & mass estimation", "› nutrition estimate", "✓ advisory decision support"] },
-      { name: "RAG", file: "medical llm", caption: "**Answers with sources.** Multi-source RAG (IEEE Access) and a source-grounded medical LLM (Diagnostics).",
-        lines: ["$ ask \"diabetes care question\"", "› retrieve from multiple sources", "› ground the answer in evidence", "› generate response with sources", "✓ trustworthy conversational AI"] },
-      { name: "Security", file: "zero trust vanet", caption: "**Zero trust on the road.** A lightweight framework for secure 5G VANET communication (IEEE Wireless Communications).",
-        lines: ["$ vehicle joins network", "› verify identity", "› evaluate trust continuously", "› secure V2X channel", "✓ never trust, always verify"] },
-      { name: "Apps", file: "production", caption: "**Shipped, not just published.** 20+ commercial applications with Laravel and Flutter.",
-        lines: ["$ flutter build", "$ php artisan migrate", "› REST APIs · MySQL", "› containerised cloud deployment", "✓ live in production"] },
+      { name: "Nutrition", caption: "**From meal photo to nutrients.** Confidence-aware vision–language and CNN–MLLM models (Nutrients, 2026).",
+        steps: ["Photo of the meal", "Food recognition", "Volume and mass estimation", "Nutrition estimate", "Advisory decision support"] },
+      { name: "Clinical LLMs", caption: "**Answers with sources.** Multi-source RAG (IEEE Access) and a source-grounded medical LLM (Diagnostics).",
+        steps: ["Diabetes care question", "Retrieval from multiple sources", "Grounding in the evidence", "Generated response", "Answer with its sources"] },
+      { name: "V2X security", caption: "**Zero trust on the road.** A lightweight framework for secure 5G vehicular communication (IEEE Wireless Communications).",
+        steps: ["Vehicle joins the network", "Identity verification", "Continuous trust evaluation", "Secured V2X channel", "Trusted communication"] },
+      { name: "Products", caption: "**In production.** 20+ commercial applications built with Laravel and Flutter.",
+        steps: ["Requirements with the client", "Design and prototype", "Laravel APIs and Flutter apps", "Containerised cloud deployment", "Live product"] },
     ],
   },
 
   areas: {
     label: "Research areas",
-    title: "Where I spend *my time.*",
-    blurb: "Seven threads, one goal: AI that people can rely on. Each opens the matching papers.",
+    title: "Research areas",
+    blurb: "Choose an area to see the papers behind it.",
     items: [
       { title: "Medical LLMs & RAG", text: "Source-grounded language models and multi-source retrieval for clinical decision support.", match: ["LLM", "RAG"] },
       { title: "Multimodal AI for Nutrition", text: "Food recognition, nutrition estimation and advisory insulin decision support for diabetes.", match: ["Nutrition"] },
@@ -106,20 +101,26 @@ window.PORTFOLIO = {
 
   /* ---------------- PUBLICATIONS ----------------
      type: "journal" | "conference" | "review" (under review / submitted) | "thesis"
-     q: quartile, ifv: impact factor. card: featured on the home page.        */
+     q: Web of Science (JCR) quartile, not Scopus. ifv: impact factor. card: featured on the home page.        */
   pubPage: {
     label: "Research",
-    title: "Research, grants & *publications.*",
+    title: "Research and publications",
     lead: "Medical LLMs, multimodal AI for diabetes care, and secure V2X communication: the grants that fund the work and every paper it has produced.",
   },
   publications: [
     // ---- journals
+    { id: "u-seakan-2026", type: "journal", year: 2026, q: "Q1", index: "SCIE", ifv: 3.6,
+      title: "U-SEAKAN: Uncertainty-Guided Edge-Adaptive KAN for Medical Image Segmentation in AI-Driven Healthcare Management Systems",
+      authors: "Shafqat Ullah, Liu Junxia, Muhammad Jamil, Adnan Kavak, Hossein Fotouhi, Özgür Çakır, Hassan Ali, Gautam Srivastava",
+      venue: "Frontiers in Medicine", details: "Vol. 13, Article 2039398 (accepted, in press)", url: "https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2026.2039398/abstract", // once published: remove "(accepted, in press)" and replace url with doi: "10.3389/fmed.2026.2039398"
+      tags: ["Medical Imaging", "Computer Vision", "Deep Learning"],
+      card: { short: "U-SEAKAN", line: "Sharper medical image segmentation", color: "cyan" } },
     { id: "aidcare-2026", type: "journal", year: 2026, q: "Q1", index: "SCIE", ifv: 5.8,
       title: "AIDCare: A Technical Proof-of-Concept for Integrating Personalized Nutrition, Physical Activity, and AI-Assisted Care in Diabetes Lifestyle Management",
       authors: "Adnan Kavak, Muhammad Jamil, Halil Bahadır Arın, Alpaslan Burak İnner, Hossein Fotouhi, Emre Gezer, Özlem Alkan, Zeynep Cantürk, Alev Selek, Gautam Srivastava",
       venue: "Nutrients", details: "Vol. 18, No. 20, Article 3353", doi: "10.3390/nu18203353",
       tags: ["Medical AI", "Nutrition", "mHealth"],
-      card: { short: "AIDCare", line: "Diabetes lifestyle care, end to end", color: "cyan" } },
+      card: { short: "AIDCare", line: "Diabetes lifestyle care, end to end", color: "sun" } },
     { id: "nutrition-exercise-2026", type: "journal", year: 2026, q: "Q1", index: "SCIE", ifv: 5.8,
       title: "AI-Assisted Nutrition Estimation and Exercise Support for Integrated Lifestyle Management in Patients with Diabetes",
       authors: "Muhammad Jamil, Adnan Kavak, Hossein Fotouhi, Md. Rashed, Emre Gezer, Alpaslan Burak İnner, Gautam Srivastava",
@@ -136,7 +137,7 @@ window.PORTFOLIO = {
       venue: "Diagnostics", details: "Vol. 16, No. 19, Article 3142", doi: "10.3390/diagnostics16193142",
       tags: ["LLM", "RAG", "Medical AI"],
       card: { short: "Medical LLM", line: "Source-grounded clinical answers", color: "ink" } },
-    { id: "rag-diabetes-2026", type: "journal", year: 2026, q: "Q1", index: "SCIE", ifv: 4.2,
+    { id: "rag-diabetes-2026", type: "journal", year: 2026, q: "Q2", index: "SCIE", ifv: 4.2,
       title: "A Multi-Source Retrieval-Augmented Large Language Model Architecture for Trustworthy Conversational AI in Diabetes Care",
       authors: "Muhammad Jamil, Adnan Kavak, Sema Bayraktar, Alpaslan Burak İnner, Ali Can Doğru, Gautam Srivastava",
       venue: "IEEE Access", details: "", doi: "10.1109/ACCESS.2026.3718400",
@@ -147,13 +148,13 @@ window.PORTFOLIO = {
       authors: "Furkan Göz, Muhammad Jamil, Adnan Kavak, Sema Bayraktar, Ali Can Doğru, Gautam Srivastava, Hossein Fotouhi",
       venue: "Nutrients", details: "Vol. 18, No. 15, Article 2449", doi: "10.3390/nu18152449",
       tags: ["Nutrition", "Computer Vision", "LLM"],
-      card: { short: "Food VLM", line: "Confidence-aware food recognition", color: "sun" } },
+      card: { short: "Food VLM", line: "Confidence-aware food recognition", color: "cyan" } },
     { id: "cnn-mllm-2026", type: "journal", year: 2026, q: "Q1", index: "SCIE", ifv: 5.8,
       title: "A Hybrid CNN–MLLM Architecture for Image-Based Nutrition Estimation and Advisory Insulin Decision Support in Type 1 Diabetes",
       authors: "Jean Chrinot Velombe, Sema Bayraktar, Adnan Kavak, Muhammad Jamil, Alpaslan Burak İnner, Gautam Srivastava, Hossein Fotouhi",
       venue: "Nutrients", details: "Vol. 18, No. 13, Article 2205", doi: "10.3390/nu18132205",
       tags: ["Nutrition", "Medical AI", "LLM"] },
-    { id: "metaverse-2025", type: "journal", year: 2025, q: "Q1", index: "SCIE", ifv: 4.9,
+    { id: "metaverse-2025", type: "journal", year: 2026, q: "Q1", index: "SCIE", ifv: 4.9,
       title: "Leveraging Multimodal LLMs and Metaverse Technologies for Early Diagnosis of Elderly Diseases",
       authors: "Ahmad Nawaz Zaheer, Muhammad Jamil, Muhammad Farhan, Farhan Ullah, Awais Ahmad, Fakhri Alam Khan, Gwanggil Jeon",
       venue: "IEEE Transactions on Computational Social Systems", details: "", doi: "10.1109/TCSS.2026.3665937",
@@ -293,8 +294,8 @@ window.PORTFOLIO = {
   /* ---------------- PROJECTS ---------------- */
   devPage: {
     label: "Development",
-    title: "I ship *real products* too.",
-    lead: "Alongside research I've delivered 20+ commercial applications across healthcare, e-commerce and SaaS, for clients in the UK, the USA, the UAE, Oman, the EU and Pakistan, mostly with Laravel, Flutter and REST APIs.",
+    title: "Software in daily use, not just in papers",
+    lead: "Alongside research I've delivered nearly £1 million of software development work: 20+ commercial applications across healthcare, e-commerce and SaaS, for clients in the UK, the USA, the UAE, Oman, the EU and Pakistan, mostly with Laravel, Flutter and REST APIs.",
   },
   products: [
     { name: "AIDCare", badge: "AI", color: "cyan", field: "AI-assisted diabetes care · Kocaeli University", period: "2025 — Present", blurb: "A technical proof-of-concept integrating personalized nutrition, physical activity and AI-assisted care for diabetes lifestyle management (Nutrients, 2026). Built within the TÜSEB-funded AIDCARE project (Grant No. 33987), where I'm Technical Coordinator; related work covers image-based nutrition estimation and multi-source RAG for diabetes care.", url: "https://doi.org/10.3390/nu18203353", linkLabel: "Read the paper" },
@@ -306,6 +307,7 @@ window.PORTFOLIO = {
     { name: "Al-Aziz Institute", badge: "AZ", color: "cyan", field: "LMS & examinations · Pakistan", period: "2019", blurb: "End-to-end institutional LMS with live lecture scheduling, digital gradebooks, automated quiz grading and fee management.", url: "http://alazizinstitute.com", linkLabel: "alazizinstitute.com" },
   ],
   clients: [
+    { name: "English Mama", what: "Online English coaching for Polish speakers", url: "https://englishmama.network/" },
     { name: "Student Circus", what: "UK job portal for international students", url: "https://studentcircus.com" },
     { name: "FatFace", what: "Clothing", url: "https://www.fatface.com" },
     { name: "MEZ Construction", what: "Construction company website", url: "https://www.mezconstruction.co.uk" },
@@ -322,8 +324,8 @@ window.PORTFOLIO = {
   ],
 
   /* ---------------- ABOUT (includes teaching & grants) ---------------- */
-  aboutPage: { label: "About", title: "Researcher, engineer, *teacher.*" },
-  journey: { label: "Experience", title: "Research, teaching, *industry.*",
+  aboutPage: { label: "About", title: "Researcher, engineer and project lead" },
+  journey: { label: "Experience", title: "Experience",
     places: {
       "Turkey": { lat: 40.77, lon: 29.92, city: "İzmit, Kocaeli" },
       "Pakistan": { lat: 30.6, lon: 71.5, city: "Pakistan" },
@@ -332,9 +334,9 @@ window.PORTFOLIO = {
     } },
   experience: [
     { kind: "research", start: "2025", period: "2025 — Present", role: "Technical Coordinator & Project Lead", org: "AI-assisted Diabetes Care (AIDCARE) Project · Kocaeli University, İzmit, Turkey", place: "Turkey",
-      points: ["Directing AI research architecture for AIDCARE, funded by the Turkish Health Institutes Presidency (TÜSEB Grant No. 33987, budget 20M TL).", "Architected multi-source RAG LLM pipelines and confidence-aware hybrid vision–language / CNN–MLLM models for clinical decision support and dietary nutrition estimation."] },
+      points: ["Directing AI research architecture for AIDCARE, funded by the Turkish Health Institutes Presidency (TÜSEB Grant No. 33987).", "Architected multi-source RAG LLM pipelines and confidence-aware hybrid vision–language / CNN–MLLM models for clinical decision support and dietary nutrition estimation."] },
     { kind: "research", start: "2025", period: "2025 — Present", role: "Researcher", org: "Wireless Information and Intelligence Systems (WINS) Center · Kocaeli University, İzmit, Turkey", place: "Turkey",
-      points: ["Technical lead on KOU-BAP grants (250K TL each): Project 4982 (FBA-2026-4982) on clinical AI diabetes risk prediction & mobile care, and Project 5234 (FKA-2026-5234) on AQUA-TWIN-AI / MarmaraGuard wastewater digital twins and MARMON IoT marine early warning.", "Directing interdisciplinary collaborations between AI engineers and clinicians; authored 4+ SCIE-Q1 journal articles."] },
+      points: ["Technical lead on two KOU-BAP grants: Project 4982 (FBA-2026-4982) on clinical AI diabetes risk prediction & mobile care, and Project 5234 (FKA-2026-5234) on AQUA-TWIN-AI / MarmaraGuard wastewater digital twins and MARMON IoT marine early warning.", "Directing interdisciplinary collaborations between AI engineers and clinicians; authored 4+ SCIE-Q1 journal articles."] },
     { kind: "industry", start: "2021", period: "2021 — Present", role: "Senior AI Engineer", org: "Facile Solutions · Birmingham, UK", place: "UK",
       points: ["Architected and deployed enterprise software products FS HMS (hospital MIS), FS LMS (learning management) and FS POS (multi-branch point of sale and inventory tracking) using Laravel, Flutter and Microsoft Azure."] },
     { kind: "teaching", start: "2023", period: "2023 — 2025", role: "Lecturer", org: "Department of Computer Science · COMSATS University Islamabad, Sahiwal Campus", place: "Pakistan",
@@ -356,9 +358,10 @@ window.PORTFOLIO = {
     { years: "2014 — 2018", degree: "B.S. in Computer Science", school: "Bahauddin Zakariya University Multan, Sub Campus Sahiwal", note: "CGPA 3.63 / 4.0", detail: "Final-year project: University of Sahiwal Examination System (VB.NET & MySQL).", link: { label: "FYP demo video", url: "https://www.youtube.com/watch?v=-hEUwtmb8S8&t=25s" } },
   ],
   grants: [
-    { code: "TÜSEB 33987", title: "AI-assisted Diabetes Care (AIDCARE)", funder: "Turkish Health Institutes Presidency (TÜSEB)", amount: "20M TL", role: "Technical Coordinator", period: "2025 — Present", text: "Multimodal AI, medical LLMs, RAG architectures, dietary nutrition estimation, and volume & mass calculation of Turkish food for diabetes care.", color: "cy" },
-    { code: "KOU-BAP 4982", title: "Clinical AI Diabetes Risk Prediction & Mobile Care", funder: "Kocaeli University · FBA-2026-4982", amount: "250K TL", role: "Technical Lead", period: "2024 — Present", text: "AI-based diabetes risk prediction delivered through a mobile care app.", color: "sun" },
-    { code: "KOU-BAP 5234", title: "AQUA-TWIN-AI / MarmaraGuard & MARMON", funder: "Kocaeli University · FKA-2026-5234", amount: "250K TL", role: "Technical Lead · Approved", period: "2024 — Present", text: "Wastewater digital twins and MARMON, an IoT marine early-warning system for marine mucilage monitoring.", color: "lilac" },
+    { code: "RDIA · SBS", title: "Saudi Basic Science (SBS) Project", funder: "Research, Development and Innovation Authority (RDIA), Saudi Arabia", amount: "SAR 2 million", role: "Accepted project", period: "Accepted", text: "Research project accepted under RDIA's Saudi Basic Science programme." },
+    { code: "TÜSEB 33987", title: "AI-assisted Diabetes Care (AIDCARE)", funder: "Turkish Health Institutes Presidency (TÜSEB)", amount: "TRY 20 million", role: "Technical Coordinator", period: "2025 — Present", text: "Multimodal AI, medical LLMs, RAG architectures, dietary nutrition estimation, and volume & mass calculation of Turkish food for diabetes care." },
+    { code: "KOU-BAP 4982", title: "Clinical AI Diabetes Risk Prediction & Mobile Care", funder: "Kocaeli University · FBA-2026-4982", amount: "TRY 250,000", role: "Technical Lead", period: "2024 — Present", text: "AI-based diabetes risk prediction delivered through a mobile care app." },
+    { code: "KOU-BAP 5234", title: "AQUA-TWIN-AI / MarmaraGuard & MARMON", funder: "Kocaeli University · FKA-2026-5234", amount: "TRY 250,000", role: "Technical Lead · Approved", period: "2024 — Present", text: "Wastewater digital twins and MARMON, an IoT marine early-warning system for marine mucilage monitoring." },
   ],
   courses: [
     { title: "Mobile Application Development", sub: "Flutter & Android", where: "CUI Sahiwal", when: "2024 — 2025", text: "Dart, the Flutter SDK, state management (Provider, BLoC), REST API integration and Firebase.", repos: [{ label: "SP25-Flutter", url: "https://github.com/Jamil226/SP25-Flutter" }, { label: "AndroidDev", url: "https://github.com/Jamil226/AndroidDev" }], color: "cyan" },
@@ -406,9 +409,9 @@ window.PORTFOLIO = {
   committeeArchive: "https://drive.google.com/drive/folders/12zy8JPRJCaka3b7pEN8QcyOLltDX8Gna?usp=sharing",
   honors: [
     { year: "2026", title: "Best Paper Award", org: "EEPES 2026, Kocaeli, Turkey", text: "9th Int. Conf. on Energy, Environmental, and Power Engineering Solutions (MDPI Eng. Proc.), for the edge–cloud V2X architecture paper." },
-    { year: "2025 —", title: "TÜSEB National Research Project Grant", org: "Turkish Health Institutes Presidency, Ankara", text: "AIDCARE, Grant No. 33987, budget 20M TL." },
+    { year: "2025 —", title: "TÜSEB National Research Project Grant", org: "Turkish Health Institutes Presidency, Ankara", text: "AI-assisted diabetes care (AIDCARE), Grant No. 33987." },
     { year: "2024–25", title: "'Excellent' Faculty Performance Rating", org: "COMSATS University Islamabad", text: "Recognised for teaching excellence, curriculum development and research mentorship." },
-    { year: "2024 —", title: "KOU-BAP Scientific Research Grants", org: "Kocaeli University, İzmit", text: "Two grants of 250K TL each (Project IDs 4982 and 5234), 500,000 TL in total." },
+    { year: "2024 —", title: "KOU-BAP Scientific Research Grants", org: "Kocaeli University, İzmit", text: "Two funded projects (IDs 4982 and 5234)." },
     { year: "2021", title: "FPSC Merit Selection", org: "Federal Public Service Commission, Islamabad", text: "Software Engineer (BPS-17), selected on nationwide merit." },
     { year: "2021", title: "PPSC Merit Selection", org: "Punjab Public Service Commission, Sahiwal", text: "Computer Programmer (BPS-17) at BISE Sahiwal, selected on provincial merit." },
     { year: "2018", title: "Employee of the Month ×3", org: "e-Till Solutions, London, UK", text: "March, May and June 2018, for software engineering output, code quality and product delivery." },
@@ -420,7 +423,7 @@ window.PORTFOLIO = {
     { group: "Web Engineering & Cloud", items: ["PHP 8.5", "Laravel 12", "RESTful APIs", "JavaScript", "AJAX", "jQuery", "Bootstrap 5", "HTML5/CSS3", "MySQL", "SQLite", "PostgreSQL", "NoSQL", "cPanel", "Microsoft Azure", "Docker", "CI/CD", "Git/GitHub"] },
     { group: "Mobile App Development", items: ["Flutter & Dart", "Riverpod", "Provider", "GetX", "Bloc", "Firebase", "Cloud Firestore", "FCM", "Android (Java, Kotlin XML)", "Retrofit", "Room DB", "View Binding", "Google Play Console", "Apple App Store"] },
     { group: "UI/UX & Creative Design", items: ["Figma", "Adobe XD", "Adobe Photoshop", "Adobe Illustrator CC", "Adobe InDesign", "Design systems", "Software branding", "Wireframing & prototyping"] },
-    { group: "Research & Documentation", items: ["LaTeX", "Overleaf", "EndNote", "JabRef", "Technical writing", "Mathematical modelling", "Ablation studies", "Reproducible research"] },
+    { group: "Research & Proposal Writing", items: ["Horizon Europe proposals", "Grant writing", "LaTeX", "Overleaf", "EndNote", "JabRef", "Technical writing", "Mathematical modelling", "Ablation studies", "Reproducible research"] },
   ],
   languages: [
     { name: "English", level: "TOEFL iBT 102", note: "Reading 25 · Listening 24 · Speaking 26 · Writing 27" },
@@ -437,52 +440,56 @@ window.PORTFOLIO = {
   /* ---------------- TEACHING ---------------- */
   teachingPage: {
     label: "Teaching",
-    title: "I teach by *building things.*",
+    title: "Teaching by building",
     lead: "Lecturer at COMSATS University Islamabad (2023–2025), awarded an 'Excellent' Faculty Performance Rating for 2024–2025. Lab code for my courses is public on GitHub, and semester projects are aligned with at least one UN Sustainable Development Goal.",
   },
 
   /* ---------------- CONSULTANCY ----------------
      Services I offer. "proof" links each service to evidence from the CV:
-     { label, href } where href can point at a paper (research.html#p-<id>),
-     a product (development.html#products) or an external link.            */
+     { label, href } where href can point at a paper (research#p-<id>),
+     a product (development#products) or an external link.            */
   consultPage: {
     label: "Consultancy",
-    title: "Professional *services.*",
-    lead: "Independent consulting in applied AI, healthcare technology and software engineering, backed by peer-reviewed research and 8+ years of building production systems for clients in the UK, the USA, the UAE, Oman, the EU and Pakistan.",
+    title: "Consulting for AI, software and research funding",
+    lead: "Independent consulting in research proposals, applied AI, healthcare technology and software engineering, backed by peer-reviewed research and 8+ years of building production systems for clients in the UK, the USA, the UAE, Oman, the EU and Pakistan.",
   },
   services: [
-    { n: "LLM", title: "LLM & RAG Solutions", color: "cyan",
+    { n: "EU", title: "EU & International Proposal Writing", color: "cyan", wide: true,
+      text: "Proposal writing for the Horizon Europe Health cluster and for national research calls, from someone who also leads the research and builds the technology.",
+      deliver: ["Call analysis and concept development", "Excellence, Impact and Implementation sections", "Work packages, deliverables and milestones", "Technical AI and data methodology"],
+      proof: [{ label: "RDIA SBS · SAR 2 million", href: "research#grants" }, { label: "AIDCARE · TÜSEB", href: "research#grants" }, { label: "KOU-BAP · 2 projects", href: "research#grants" }] },
+    { n: "LLM", title: "LLM & RAG Solutions", color: "ink",
       text: "Source-grounded assistants and chatbots that answer from your own documents, with retrieval-augmented generation, open-weight model fine-tuning and agentic workflows.",
       deliver: ["Multi-source RAG pipelines", "Domain fine-tuning of open-weight LLMs", "Agentic workflows (LangGraph)", "Evaluation of answer quality and grounding"],
-      proof: [{ label: "Multi-source RAG · IEEE Access", href: "research.html#p-rag-diabetes-2026" }, { label: "Medical LLM · Diagnostics", href: "research.html#p-medical-llm-2026" }, { label: "LLM fine-tuning · BlackSeaCom", href: "research.html#p-llm-finetune-2026" }] },
+      proof: [{ label: "Multi-source RAG · IEEE Access", href: "research#p-rag-diabetes-2026" }, { label: "Medical LLM · Diagnostics", href: "research#p-medical-llm-2026" }, { label: "LLM fine-tuning · BlackSeaCom", href: "research#p-llm-finetune-2026" }] },
     { n: "CV", title: "Computer Vision & Multimodal AI", color: "sun",
       text: "Vision and vision–language models for recognition, detection and segmentation, from dataset annotation to an evaluated model.",
       deliver: ["Object detection (YOLO family)", "Image segmentation", "Vision–language & hybrid CNN–MLLM models", "Ablation studies and benchmarking"],
-      proof: [{ label: "Food VLM · Nutrients", href: "research.html#p-vlm-food-2026" }, { label: "YOLO-C2fGTR · IET", href: "research.html#p-ship-yolo-2026" }, { label: "BADF-Net · Frontiers in Medicine", href: "research.html#p-badfnet-2026" }] },
+      proof: [{ label: "Food VLM · Nutrients", href: "research#p-vlm-food-2026" }, { label: "YOLO-C2fGTR · IET", href: "research#p-ship-yolo-2026" }, { label: "BADF-Net · Frontiers in Medicine", href: "research#p-badfnet-2026" }] },
     { n: "HC", title: "Healthcare AI & mHealth", color: "lilac",
       text: "Clinical decision support, nutrition estimation and patient-facing health apps, designed with clinicians in the loop.",
       deliver: ["Clinical decision-support prototypes", "Image-based nutrition estimation", "mHealth apps for patients", "Technical design for health-AI projects"],
-      proof: [{ label: "AIDCARE · TÜSEB 20M TL", href: "research.html#grants" }, { label: "AIDCare · Nutrients", href: "research.html#p-aidcare-2026" }, { label: "FS HMS", href: "development.html#products" }] },
+      proof: [{ label: "AIDCARE · TÜSEB", href: "research#grants" }, { label: "AIDCare · Nutrients", href: "research#p-aidcare-2026" }, { label: "FS HMS", href: "development#products" }] },
     { n: "ZT", title: "Security for Connected Systems", color: "coral",
       text: "Zero-trust and privacy-preserving design for vehicular, IoT and cloud systems, including lightweight authentication protocols.",
       deliver: ["Zero-trust architecture reviews", "Authentication protocol design", "Privacy-preserving localisation", "Edge–cloud security architecture"],
-      proof: [{ label: "Zero Trust VANET · IEEE WC (IF 13.4)", href: "research.html#p-zero-trust-2024" }, { label: "Best Paper · EEPES 2026", href: "research.html#p-v2x-edge-2026" }, { label: "V2X auth · BalkanCom", href: "research.html#p-v2x-auth-2026" }] },
+      proof: [{ label: "Zero Trust VANET · IEEE WC (IF 13.4)", href: "research#p-zero-trust-2024" }, { label: "Best Paper · EEPES 2026", href: "research#p-v2x-edge-2026" }, { label: "V2X auth · BalkanCom", href: "research#p-v2x-auth-2026" }] },
     { n: "SW", title: "Web, Mobile & SaaS Development", color: "pale",
       text: "Full-stack products from idea to production: Laravel back ends, Flutter apps, REST APIs and multi-tenant SaaS.",
       deliver: ["Laravel & REST API back ends", "Flutter / Android apps", "Multi-tenant SaaS with role-based access", "Cloud deployment on Azure"],
-      proof: [{ label: "Facile Solutions Suite", href: "development.html#products" }, { label: "20+ commercial apps", href: "development.html" }] },
+      proof: [{ label: "Facile Solutions Suite", href: "development#products" }, { label: "20+ commercial apps", href: "development" }] },
     { n: "OPS", title: "MLOps & Deployment", color: "ink",
       text: "Taking models out of notebooks: reproducible training, experiment tracking, CI/CD and containerised deployment.",
       deliver: ["Experiment tracking (MLflow)", "CI/CD & GitOps pipelines", "Docker-based deployment", "Model versioning & monitoring"],
-      proof: [{ label: "Skills & certifications", href: "about.html#skills" }] },
+      proof: [{ label: "Skills & certifications", href: "about#skills" }] },
     { n: "RS", title: "Research & Academic Consulting", color: "cyan",
       text: "Support for research teams and institutions: experiment design, technical writing, and curriculum and accreditation work.",
       deliver: ["Research design & ablation studies", "Technical & scientific writing (LaTeX)", "Technical input for funded projects", "Curriculum review & OBE / NCEAC accreditation"],
-      proof: [{ label: "57.5 cumulative IF", href: "research.html" }, { label: "3 funded grants", href: "research.html#grants" }, { label: "Committee roles", href: "teaching.html#committees" }] },
+      proof: [{ label: "%IF% cumulative IF", href: "research" }, { label: "Funded projects", href: "research#grants" }, { label: "Committee roles", href: "teaching#committees" }] },
     { n: "TR", title: "Training & Workshops", color: "sun",
       text: "Hands-on training for teams and students in AI, LLMs, Flutter and Laravel, built on years of university teaching.",
       deliver: ["AI & machine learning fundamentals", "LLMs, RAG & prompt engineering", "Flutter mobile development", "Laravel & full-stack web"],
-      proof: [{ label: "1,000+ mentored", href: "teaching.html" }, { label: "Course repos on GitHub", href: "teaching.html#courses" }] },
+      proof: [{ label: "1,000+ mentored", href: "teaching" }, { label: "Course repos on GitHub", href: "teaching#courses" }] },
   ],
   process: [
     { title: "Discover", text: "We define the problem, the data and what success looks like." },
@@ -501,14 +508,15 @@ window.PORTFOLIO = {
      Newest first. Fields:
        id (unique slug), date, tag, title, summary (optional),
        url (optional external link), body (optional array of paragraphs;
-       if present the post gets its own page at blog.html?p=<id>).
+       if present the post gets its own page at blog?p=<id>).
      Paragraphs support **bold** and [link text](https://…).
      Example of a full post:
      { id: "my-first-post", date: "Dec 2026", tag: "Essay", title: "…",
        summary: "One-line teaser.", body: ["First paragraph…", "Second…"] },
      The items below are short updates taken from the CV.                     */
-  blogPage: { label: "Blog", title: "Notes & *updates.*", lead: "Papers, awards, grants and longer write-ups on my research." },
+  blogPage: { label: "Blog", title: "Notes and updates", lead: "Papers, awards, grants and longer write-ups on my research." },
   posts: [
+    { id: "u-seakan-frontiers", date: "Dec 2026", tag: "Paper", title: "U-SEAKAN accepted in Frontiers in Medicine", summary: "An uncertainty-guided network for segmenting lesions and anatomical structures in medical images.", url: "https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2026.2039398/abstract" },
     { id: "best-paper-eepes-2026", date: "2026", tag: "Award", title: "Best Paper Award at EEPES 2026", summary: "For “A Secure, Lightweight, and Low-Latency Edge–Cloud Architecture for Intelligent V2X Communication Systems” (Bayraktar, Kavak, Jamil et al.).", url: "https://doi.org/10.3390/engproc2026154073" },
     { id: "aidcare-nutrients", date: "2026", tag: "Paper", title: "AIDCare published in Nutrients", summary: "A technical proof-of-concept for integrating personalized nutrition, physical activity and AI-assisted care in diabetes lifestyle management.", url: "https://doi.org/10.3390/nu18203353" },
     { id: "medical-llm-diagnostics", date: "2026", tag: "Paper", title: "Source-grounded medical LLM published in Diagnostics", url: "https://doi.org/10.3390/diagnostics16193142" },
@@ -520,8 +528,17 @@ window.PORTFOLIO = {
   ],
 
   contact: {
-    title: "Got a problem AI *should solve?*",
-    text: "Open to research collaborations and AI or software engineering work.",
-    note: "always happy to chat!",
+    title: "Planning a proposal or an AI product?",
+    text: "I'm open to proposal partnerships, research collaborations and AI or software work.",
   },
 };
+
+/* %IF% and %Q1% in the text above are filled in from the publications list,
+   so the totals stay right when a paper is added. */
+(function (D) {
+  const total = D.publications.reduce((a, p) => a + (p.ifv || 0), 0).toFixed(1);
+  const q1 = D.publications.filter(p => p.q === "Q1").length;
+  const fill = v => typeof v === "string" ? v.replace(/%IF%/g, total).replace(/%Q1%/g, q1)
+    : v && typeof v === "object" ? (Object.keys(v).forEach(k => v[k] = fill(v[k])), v) : v;
+  fill(D);
+})(window.PORTFOLIO);

@@ -9,22 +9,22 @@
   const pheroHTML = ({ label, title, lead, crumb, side = "", meta = "" }) => `
     <div class="wrap phero__in">
       <div class="phero__text">
-        <nav class="crumbs mono rv" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">${esc(crumb)}</span></nav>
-        <p class="label rv">${esc(label)}</p>
+        <nav class="crumbs mono rv" aria-label="Breadcrumb"><a href="./">Home</a><span>/</span><span aria-current="page">${esc(crumb)}</span></nav>
+        ${label && label !== crumb ? `<p class="label rv">${esc(label)}</p>` : ""}
         <h1 class="h-xxl rv" style="--d:.05s">${rich(title)}</h1>
         ${lead ? `<p class="lead rv" style="--d:.12s">${esc(lead)}</p>` : ""}
         ${meta}
       </div>
       ${side}
     </div>
-    <div class="phero__deco" aria-hidden="true"><i></i><i></i><i></i><span class="phero__sweep"></span></div>`;
-  const secHead = (label, title, blurb = "", extra = "") => `
+    <div class="phero__deco" aria-hidden="true"><i></i><i></i><i></i></div>`;
+  const secHead = (title, blurb = "", extra = "") => `
     <div class="split-head">
-      <div><p class="label rv">${esc(label)}</p><h2 class="h-xl rv">${rich(title)}</h2></div>
+      <h2 class="h-xl rv">${rich(title)}</h2>
       ${blurb ? `<p class="lead rv">${esc(blurb)}</p>` : extra}
     </div>`;
   const statTiles = arr => `<div class="tiles rv" style="--d:.2s">${arr.map(s => `
-      <div class="tile"><b><span data-count="${s.v}" data-dec="${s.dec || 0}">0</span>${s.suf ? `<small>${esc(s.suf)}</small>` : ""}</b><span class="mono">${esc(s.l)}</span></div>`).join("")}</div>`;
+      <div class="tile"><b>${esc(s.pre || "")}<span data-count="${s.v}" data-dec="${s.dec || 0}">0</span>${s.suf ? `<small>${esc(s.suf)}</small>` : ""}</b><span class="mono">${esc(s.l)}</span></div>`).join("")}</div>`;
 
   const published = U.pubs.filter(p => p.type === "journal" || p.type === "conference");
   const q1 = U.pubs.filter(p => p.q === "Q1");
@@ -36,7 +36,7 @@
   function areasHTML() {
     return D.areas.items.map((a, i) => {
       const n = U.pubs.filter(p => p.type !== "review" && (p.tags || []).some(t => a.match.includes(t))).length;
-      const href = a.match.length ? `research.html?topic=${encodeURIComponent(a.match[0])}` : "research.html";
+      const href = a.match.length ? `research?topic=${encodeURIComponent(a.match[0])}` : "research";
       return `
         <li class="area rv"><a class="area__row" href="${href}">
           <span class="area__n">${pad2(i + 1)}</span>
@@ -48,39 +48,10 @@
   }
   const inline = s => esc(s).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
 
-  /* ---------- stats with mini charts ---------- */
-  function statsHTML() {
-    return D.stats.map(s => `
-      <div class="stat rv">
-        <div class="stat__num"><span data-count="${s.value}" data-dec="${s.decimals || 0}">0</span>${s.suffix ? `<small>${esc(s.suffix)}</small>` : ""}</div>
-        <div><h3>${esc(s.title)}</h3><p>${esc(s.sub)}</p></div>
-        ${vizHTML(s)}
-      </div>`).join("");
-  }
-  function vizHTML(s) {
-    if (s.viz === "bars") {
-      const c = {}; published.forEach(p => c[p.year] = (c[p.year] || 0) + (p.ifv || 0));
-      const ys = Object.keys(c).map(Number), lo = Math.min(...ys), hi = Math.max(...ys), max = Math.max(...Object.values(c));
-      let o = "", i = 0;
-      for (let y = lo; y <= hi; y++, i++) o += `<span style="--i:${i};height:${Math.max(8, ((c[y] || 0) / max) * 100)}%" class="${c[y] === max ? "peak" : ""}" data-y="'${String(y).slice(2)}"></span>`;
-      return `<div class="viz viz--bars" aria-hidden="true" title="Impact factor by year">${o}</div>`;
-    }
-    if (s.viz === "segments") {
-      const n = 14, full = Math.floor(s.value), frac = s.value - full;
-      return `<div class="viz viz--segments" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<span style="--i:${i}" class="${i < full ? "on" : i === full && frac > 0 ? "part" : ""}"></span>`).join("")}</div>`;
-    }
-    if (s.viz === "dots") return `<div class="viz viz--dots" aria-hidden="true">${(s.items || []).map((c, i) => `<span style="--i:${i}">${esc(c)}</span>`).join("")}</div>`;
-    if (s.viz === "ring") {
-      const n = s.parts || 3, C = 2 * Math.PI * 40, gap = 12, seg = C / n - gap;
-      return `<div class="viz viz--ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="40"/>${Array.from({ length: n }, (_, i) => `<circle class="fg${i === 0 ? " big" : ""}" cx="50" cy="50" r="40" data-seg="${seg}" style="stroke-dashoffset:${-(i * (C / n))};transition-delay:${0.2 + i * 0.15}s"/>`).join("")}</svg></div>`;
-    }
-    return "";
-  }
-
   /* ---------- carousel ---------- */
   function cardsHTML() {
     return U.pubs.filter(p => p.card).map((p, i) => `
-      <a class="rcard rcard--${esc(p.card.color)}" href="research.html#p-${p.id}">
+      <a class="rcard rcard--${esc(p.card.color)}" href="research#p-${p.id}">
         <div class="rcard__media">
           <span class="rcard__circ"></span>
           <span class="rcard__pill">${esc(p.venue.split(",")[0].replace(/^IEEE Transactions on /, "IEEE T-"))}</span>
@@ -94,7 +65,7 @@
           <div class="rcard__foot"><span class="mono">${(p.tags || []).slice(0, 3).map(esc).join(" · ")}</span><span class="rcard__go">↗</span></div>
         </div>
       </a>`).join("") + `
-      <a class="rcard rcard--more" href="research.html">
+      <a class="rcard rcard--more" href="research">
         <span class="rcard__morenum">${U.pubs.length}</span>
         <span class="rcard__moretxt">papers in total.<br><b>See them all →</b></span>
       </a>`;
@@ -114,46 +85,110 @@
     car.addEventListener("dragstart", e => e.preventDefault());
   }
 
-  /* ---------- word-by-word fill ---------- */
-  function wordFill(el) {
-    const walk = node => [...node.childNodes].forEach(n => {
-      if (n.nodeType === 3) {
-        const f = document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach(part => { if (!part) return; if (/^\s+$/.test(part)) f.appendChild(document.createTextNode(part)); else { const s = document.createElement("span"); s.className = "w"; s.textContent = part; f.appendChild(s); } });
-        n.replaceWith(f);
-      } else if (n.nodeType === 1 && n.tagName.toLowerCase() !== "svg") walk(n);
-    });
-    walk(el);
-    const words = $$(".w", el);
-    U.onScroll(vh => { const r = el.getBoundingClientRect(); const k = reduced ? 1 : clamp((vh * 0.85 - r.top) / (r.height + vh * 0.3)); const n = Math.round(k * words.length); words.forEach((w, i) => w.classList.toggle("on", i < n)); });
+  /* ---------- current work: tabs that advance until the visitor picks one ---------- */
+  function setupNow() {
+    const T = D.now.tabs, HOLD = 7000, bar = $("#tabs");
+    set(bar, T.map((t, i) => `<button class="tab" role="tab" data-i="${i}"><b>${esc(t.name)}</b></button>`).join(""));
+    const tabs = $$(".tab", bar); let cur = 0, timer = null;
+    const show = i => {
+      cur = i;
+      tabs.forEach((t, j) => { t.classList.toggle("is-on", j === i); t.setAttribute("aria-selected", j === i); });
+      set("flow", T[i].steps.map((x, k) => `<li style="--i:${k}">${esc(x)}</li>`).join(""));
+      $("#termCap").innerHTML = esc(T[i].caption).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+    };
+    const stop = () => { clearInterval(timer); timer = null; bar.classList.remove("is-auto"); };
+    tabs.forEach((t, i) => t.addEventListener("click", () => { stop(); picked = true; show(i); }));
+    let picked = false;
+    show(0);
+    if (reduced) return;
+    bar.style.setProperty("--tab-ms", HOLD + "ms");
+    new IntersectionObserver(es => {
+      if (picked) return;
+      if (es[0].isIntersecting) { if (!timer) { bar.classList.add("is-auto"); show(cur); timer = setInterval(() => show((cur + 1) % T.length), HOLD); } }
+      else stop();
+    }, { threshold: 0.3 }).observe($("#now"));
   }
 
-  /* ---------- now panel terminal ---------- */
-  function setupNow() {
-    const N = D.now, tabs = (set("tabs", N.tabs.map((t, i) => `<button class="tab" role="tab" data-i="${i}"><span class="mono">${pad2(i + 1)}</span><b>${esc(t.name)}</b></button>`).join("")), $$("#tabs .tab"));
-    const body = $("#termBody"), file = $("#termFile"), cap = $("#termCap"), HOLD = 7000;
-    let cur = -1, token = 0, timer = null, started = false;
-    const cls = l => /^\$/.test(l) ? "p" : /^✓/.test(l) ? "ok" : "k";
-    const show = async i => {
-      cur = i; const my = ++token;
-      tabs.forEach((t, j) => { t.classList.remove("is-on"); t.setAttribute("aria-selected", j === i); });
-      void tabs[i].offsetWidth; tabs[i].classList.add("is-on"); tabs[i].style.setProperty("--tab-ms", HOLD + "ms");
-      file.textContent = N.tabs[i].file;
-      cap.innerHTML = esc(N.tabs[i].caption).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
-      clearTimeout(timer); timer = setTimeout(() => show((cur + 1) % N.tabs.length), HOLD);
-      body.innerHTML = "";
-      for (const line of N.tabs[i].lines) {
-        const span = document.createElement("span"); span.className = cls(line); body.appendChild(span);
-        const caret = document.createElement("span"); caret.className = "cur"; body.appendChild(caret);
-        if (reduced) span.textContent = line;
-        else for (let c = 0; c < line.length; c++) { if (my !== token) return; span.textContent += line[c]; await U.wait(line.startsWith("$") ? 32 : 11); }
-        caret.remove(); body.appendChild(document.createTextNode("\n"));
-        if (my !== token) return; await U.wait(reduced ? 0 : 240);
-      }
-      const caret = document.createElement("span"); caret.className = "cur"; body.appendChild(caret);
+  /* ---------- hero: every paper as a node around the portrait ---------- */
+  const GROUPS = [
+    ["health", "Healthcare AI", ["Medical AI", "Nutrition", "Medical Imaging", "RAG"]],
+    ["secure", "Networks and security", ["Security", "V2X", "Networks", "IoT"]],
+    ["vision", "Computer vision", ["Computer Vision", "Forensics"]],
+    ["edu", "Education and language", ["Education", "NLP", "LLM"]],
+  ];
+  function setupMap() {
+    const root = $("#map"), C = 320, INNER = 150, RINGS = [198, 246, 294], TAU = Math.PI * 2;
+    const groupOf = p => (GROUPS.find(g => (p.tags || []).some(t => g[2].includes(t))) || GROUPS[3])[0];
+    const nodes = [], links = [], GAP = 0.16;
+    const sets = GROUPS.map(g => ({ key: g[0], name: g[1], items: U.pubs.filter(p => groupOf(p) === g[0]) })).filter(g => g.items.length);
+    const step = (TAU - GAP * sets.length) / U.pubs.length;
+    let a = -Math.PI * 0.75;
+    sets.forEach(g => {
+      g.items.forEach((p, j) => {
+        const ang = a + step * (j + 0.5), n = { p, g: g.key, ang, r: RINGS[(j * 2) % 3], size: 5.5 + Math.sqrt(p.ifv || 0) * 2.1, ph: nodes.length * 1.7 };
+        if (j) links.push([nodes[nodes.length - 1], n]);
+        if (j > 2) links.push([nodes[nodes.length - 3], n]);
+        nodes.push(n);
+      });
+      a += step * g.items.length + GAP;
+    });
+    set(root, `
+      <div class="map__stage">
+        <img class="map__photo" src="${esc(P.photo)}" alt="Portrait of ${esc(P.name)}" width="880" height="1100" />
+        <svg viewBox="0 0 640 640" aria-hidden="true">
+          ${links.map(() => '<line class="map__ln"/>').join("")}<line class="map__ray"/>
+          ${nodes.map((n, i) => `<a class="map__n g-${n.g}" href="research#p-${esc(n.p.id)}" tabindex="-1" data-i="${i}"><circle class="map__hit" r="17"/><circle class="map__dot" r="${n.size.toFixed(1)}"/></a>`).join("")}
+        </svg>
+      </div>
+      <a class="map__card" id="mapCard"></a>
+      <div class="map__key" aria-label="Highlight papers by field">${sets.map(g => `<button class="g-${g.key}" data-g="${g.key}" aria-pressed="false"><i></i>${esc(g.name)} ${g.items.length}</button>`).join("")}</div>`);
+    const stage = $(".map__stage", root), els = $$(".map__n", root), lns = $$(".map__ln", root), ray = $(".map__ray", root), card = $("#mapCard"), keys = $$(".map__key button", root);
+    let sel = 0, group = "", mouse = null, busy = false, visible = false, start = 0;
+    const select = i => {
+      sel = i; const p = nodes[i].p;
+      els.forEach((e, j) => e.classList.toggle("is-on", j === i));
+      card.href = `research#p-${p.id}`;
+      card.innerHTML = `<span><b>${esc(p.title)}</b><small>${esc([p.award || (p.type === "review" ? p.status : p.q ? "SCIE-" + p.q : ""), p.venue, p.year].filter(Boolean).join(" · "))}</small></span><span aria-hidden="true">→</span>`;
     };
-    tabs.forEach((t, i) => t.addEventListener("click", () => show(i)));
-    new IntersectionObserver(es => { if (es[0].isIntersecting && !started) { started = true; show(0); } }, { threshold: 0.3 }).observe($("#now"));
+    const place = (el, x, y, x2, y2) => { el.setAttribute("x1", x); el.setAttribute("y1", y); el.setAttribute("x2", x2); el.setAttribute("y2", y2); };
+    const draw = now => {
+      if (!start) start = now;
+      const t = (now - start) / 1000;
+      nodes.forEach((n, i) => {
+        const k = reduced ? 1 : 1 - Math.pow(1 - clamp((t - 0.25 - i * 0.022) / 1.1), 4);
+        const d = reduced ? 0 : 5, r = INNER + (n.r - INNER) * k;
+        n.x = C + Math.cos(n.ang) * r + Math.sin(t * 0.7 + n.ph) * d; n.y = C + Math.sin(n.ang) * r + Math.cos(t * 0.55 + n.ph) * d;
+        if (mouse && !reduced) { const dx = mouse.x - n.x, dy = mouse.y - n.y, q = Math.hypot(dx, dy); if (q < 110) { const f = 0.22 * (1 - q / 110); n.x += dx * f; n.y += dy * f; } }
+        els[i].setAttribute("transform", `translate(${n.x.toFixed(1)} ${n.y.toFixed(1)})`); els[i].style.opacity = k;
+      });
+      links.forEach(([p, q], i) => place(lns[i], p.x, p.y, q.x, q.y));
+      const n = nodes[sel], l = Math.hypot(n.x - C, n.y - C) || 1;
+      place(ray, C + (n.x - C) / l * INNER, C + (n.y - C) / l * INNER, n.x, n.y);
+      if (visible && !reduced) requestAnimationFrame(draw);
+    };
+    els.forEach((e, i) => e.addEventListener("pointerenter", () => select(i)));
+    stage.addEventListener("pointermove", e => { const r = stage.getBoundingClientRect(); mouse = { x: (e.clientX - r.left) / r.width * 640, y: (e.clientY - r.top) / r.height * 640 }; });
+    stage.addEventListener("pointerleave", () => mouse = null);
+    root.addEventListener("pointerenter", () => busy = true); root.addEventListener("pointerleave", () => busy = false);
+    root.addEventListener("focusin", () => busy = true); root.addEventListener("focusout", () => busy = false);
+    const inGroup = i => !group || nodes[i].g === group;
+    keys.forEach(b => b.addEventListener("click", () => {
+      group = group === b.dataset.g ? "" : b.dataset.g;
+      keys.forEach(x => x.setAttribute("aria-pressed", x.dataset.g === group));
+      root.classList.toggle("has-group", !!group);
+      els.forEach((e, i) => e.classList.toggle("in", inGroup(i)));
+      if (!inGroup(sel)) select(nodes.findIndex((n, i) => inGroup(i)));
+      if (reduced) draw(0);
+    }));
+    select(Math.max(0, nodes.findIndex(n => n.p.id === "aidcare-2026")));
+    if (reduced) { draw(0); els.forEach(e => e.addEventListener("pointerenter", () => draw(0))); return; }
+    new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !visible) { visible = true; requestAnimationFrame(draw); } visible = v; }).observe(root);
+    // walk through the featured papers (or the chosen field) while nobody is interacting
+    setInterval(() => {
+      if (busy || !visible) return;
+      const pool = nodes.map((n, i) => i).filter(i => group ? inGroup(i) : nodes[i].p.card);
+      select(pool[(pool.indexOf(sel) + 1) % pool.length]);
+    }, 4200);
   }
 
   /* ---------- journey ---------- */
@@ -161,7 +196,6 @@
     return `
       <div class="journey">
         <div class="journey__list">
-          <p class="label rv">${esc(D.journey.label)}</p>
           <h2 class="h-xl rv">${rich(D.journey.title)}</h2>
           <ol class="steps" id="steps">${D.experience.map((j, i) => `
             <li class="jstep${i === 0 ? " is-on" : ""}" data-i="${i}">
@@ -241,56 +275,43 @@
   /* ================= PAGES ================= */
   const pages = {
     home() {
-      txt("kicker", P.kicker);
-      set("proof", `<span class="qchip">Q1</span><b class="ul-text">${esc(P.proof)}</b>`);
-      set("flags", P.countries.map(c => `<span>${esc(c)}</span>`).join(""));
-      txt("countriesNote", P.countriesNote);
-      set("heroTitle", P.heroTitle.map((l, i) => `<span class="ln"><span style="--ld:${0.1 + i * 0.12}s">${rich(l)}</span></span>`).join(""));
-      $$("#heroTitle .hl").forEach(h => h.style.setProperty("--hd", "1s"));
-      txt("heroSub", P.heroSub); txt("heroSubEnd", P.heroSubEnd);
-      $("#cvBtn").href = P.cv;
-      txt("handNote", P.handNote);
-      const arch = $("#arch"), img = $("#photo");
-      txt("photoFallback", P.initials); img.alt = P.name;
-      img.onerror = () => arch.classList.add("no-photo");
-      if (P.photo) img.src = P.photo; else arch.classList.add("no-photo");
-      set("floaters", P.floating.map(f => `<div class="floater floater--${esc(f.side)}"><span class="floater__b">${esc(f.badge)}</span><span><b>${esc(f.title)}</b><small>${esc(f.sub)}</small></span></div>`).join(""));
+      set("heroTitle", P.heroTitle.map((l, i) => `<span class="ln"><span style="--ld:${0.05 + i * 0.1}s">${rich(l)}</span></span>`).join(""));
+      txt("heroSub", P.heroSub); $("#cvBtn").href = P.cv;
+      setupMap();
+      set("facts", D.facts.map(f => `<div class="fact"><b>${esc(f.value)}</b><span>${esc(f.text)}</span></div>`).join(""));
 
-      txt("whyLabel", D.why.label); wordFill(set("whyTitle", rich(D.why.title)));
-      set("stats", statsHTML());
-      txt("featLabel", D.featured.label); set("featTitle", rich(D.featured.title));
+      txt("expTitle", D.expertise.title);
+      set("expList", D.expertise.items.map((x, i) => `<article class="exp rv" style="--d:${i * 0.08}s"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><ul>${x.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul><a href="${esc(x.link.href)}">${esc(x.link.label)} <span class="arr">→</span></a></article>`).join(""));
+      txt("fundTitle", D.funding.title);
+      set("fundList", D.grants.map(g => `<li class="fund rv"><a href="research#grants"><b>${esc(g.title)}</b><span>${esc(g.funder.replace(/ · .*/, ""))}</span><span>${esc(g.role.replace(/ · .*/, ""))}</span></a></li>`).join(""));
+      set("featTitle", rich(D.featured.title));
       set("cards", cardsHTML()); setupCarousel();
 
       const N = D.now;
-      txt("nowLabel", N.label); set("nowTitle", rich(N.title)); txt("nowText", N.text);
+      set("nowTitle", rich(N.title)); txt("nowText", N.text);
       const a = $("#nowPrimary"); a.href = N.primary.href; a.innerHTML = `${esc(N.primary.label)} <span class="arr">→</span>`;
       const b = $("#nowSecondary"); b.href = N.secondary.href; b.innerHTML = `${esc(N.secondary.label)} ↗`;
-      txt("nowFoot", N.footnote); setupNow();
+      setupNow();
 
-      set("areasHead", secHead(D.areas.label, D.areas.title, D.areas.blurb));
+      set("areasHead", secHead(D.areas.title, D.areas.blurb));
       set("areasList", areasHTML());
 
-      set("newsHead", secHead(D.blogPage.label, "Lately, *in brief.*", "", `<a class="btn btn--ghost rv" href="blog.html">All posts <span class="arr">→</span></a>`));
+      set("newsHead", secHead("Latest updates", "", `<a class="btn btn--ghost rv" href="blog">All posts <span class="arr">→</span></a>`));
       set("newsList", D.posts.slice(0, 4).map((n, i) => postItem(n, i)).join(""));
 
-      set("cTitle", rich(D.contact.title)); txt("cText", `${D.contact.text} Based in ${P.location}.`); txt("cNote", D.contact.note);
+      set("cTitle", rich(D.contact.title)); txt("cText", `${D.contact.text} Based in ${P.location}.`);
       txt("mailText", P.email);
       set("socials", P.socials.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ↗</a>`).join(""));
-      if (!reduced && U.fine) {
-        const dome = $("#dome"), fl = $("#floaters");
-        addEventListener("mousemove", e => { const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5; fl.style.transform = `translate(${x * -18}px, ${y * -12}px)`; dome.style.transform = `translateX(calc(-50% + ${x * 8}px))`; }, { passive: true });
-      }
-      return () => setupRotator();
     },
 
     research() { return setupPublications(); },
 
     development() {
       const R = D.devPage;
-      set("phero", pheroHTML({ ...R, crumb: "Development", meta: statTiles([{ v: 20, suf: "+", l: "Commercial apps" }, { v: D.products.length, l: "Featured products" }, { v: D.clients.length, l: "Client sites listed" }, { v: 8, suf: "+", l: "Years of experience" }]) }));
-      set("prodHead", secHead("Featured products", "Pick one *off the shelf.*", "Click a spine to open it."));
+      set("phero", pheroHTML({ ...R, crumb: "Development", meta: statTiles([{ pre: "~£", v: 1, suf: "M", l: "Software work delivered" }, { v: 20, suf: "+", l: "Commercial apps" }, { v: D.products.length, l: "Featured products" }, { v: D.clients.length, l: "Client sites listed" }, { v: 8, suf: "+", l: "Years of experience" }]) }));
+      set("prodHead", secHead("Featured products", "Select a product to read about it."));
       set("shelf", shelfHTML(D.products)); setupShelf();
-      set("clientHead", secHead("Client work", "Websites & portals for *real businesses.*", "A selection of the commercial sites I've developed."));
+      set("clientHead", secHead("Client websites and portals", "A selection of the commercial sites I've developed."));
       set("clientGrid", D.clients.map((c, i) => `
         <a class="client rv" style="--d:${(i % 4) * 0.05}s" href="${esc(c.url)}" target="_blank" rel="noopener">
           <span class="client__i">${esc(c.name.split(/\s+/).map(w => w[0]).join("").slice(0, 2))}</span>
@@ -302,7 +323,7 @@
     teaching() {
       const T = D.teachingPage;
       set("phero", pheroHTML({ ...T, crumb: "Teaching", meta: statTiles([{ v: 1000, suf: "+", l: "Students & professionals mentored" }, { v: 14, suf: "+", l: "FYPs supervised" }, { v: D.courses.length, l: "Courses taught" }, { v: D.committees.length, l: "Committee roles" }]) }));
-      set("courseHead", secHead("Courses", "What I *teach.*", "Courses at COMSATS University Islamabad (Sahiwal), the University of Sahiwal and Government Postgraduate College Sahiwal."));
+      set("courseHead", secHead("Courses", "Courses at COMSATS University Islamabad (Sahiwal), the University of Sahiwal and Government Postgraduate College Sahiwal."));
       set("courseGrid", D.courses.map((c, i) => `
         <article class="course course--${esc(c.color)} rv" style="--d:${(i % 2) * 0.08}s">
           <div class="course__top"><span class="mono">${esc(c.where)}</span><span class="mono">${esc(c.when)}</span></div>
@@ -311,31 +332,31 @@
           ${c.repos.length ? `<div class="course__repos">${c.repos.map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg>${esc(r.label)}</a>`).join("")}</div>` : ""}
         </article>`).join(""));
       set("methodList", D.methods.map((m, i) => `<li class="method rv" style="--d:${i * 0.08}s"><span class="method__n">${pad2(i + 1)}</span><b>${esc(m.title)}</b>${m.text ? `<p>${esc(m.text)}</p>` : ""}</li>`).join(""));
-      set("fypHead", secHead("Supervision", "Final-year projects *I've supervised.*", "", `<a class="btn btn--ghost rv" href="${esc(D.fypArchive)}" target="_blank" rel="noopener">Project archive <span class="arr">↗</span></a>`));
+      set("fypHead", secHead("Supervised final‑year projects", "", `<a class="btn btn--ghost rv" href="${esc(D.fypArchive)}" target="_blank" rel="noopener">Project archive <span class="arr">↗</span></a>`));
       set("fypGrid", D.fyps.map((f, i) => `<li class="fyp rv" style="--d:${(i % 4) * 0.04}s"><span class="fyp__k mono">${esc(f.kind)}</span><b>${esc(f.name)}</b><span>${esc(f.what)}</span></li>`).join(""));
-      set("comHead", secHead("Academic service", "Committees & *governance.*", "", `<a class="btn btn--ghost rv" href="${esc(D.committeeArchive)}" target="_blank" rel="noopener">Notifications <span class="arr">↗</span></a>`));
+      set("comHead", secHead("Committees and governance", "", `<a class="btn btn--ghost rv" href="${esc(D.committeeArchive)}" target="_blank" rel="noopener">Notifications <span class="arr">↗</span></a>`));
       set("comList", D.committees.map(c => `<li class="com rv"><span class="tag${c.role !== "Member" ? " tag--cy" : ""}">${esc(c.role)}</span><b>${esc(c.name)}</b><span class="mono">${esc(c.level)} level</span></li>`).join(""));
     },
 
     consultancy() {
       const C = D.consultPage;
       const mail = `mailto:${P.email}?subject=${encodeURIComponent("Consultancy enquiry")}`;
-      set("phero", pheroHTML({ ...C, crumb: "Consultancy", meta: statTiles([{ v: 20, suf: "+", l: "Commercial apps delivered" }, { v: 57.5, dec: 1, l: "Cumulative impact factor" }, { v: 1000, suf: "+", l: "Students & professionals mentored" }, { v: 8, suf: "+", l: "Years of experience" }])
+      set("phero", pheroHTML({ ...C, crumb: "Consultancy", meta: statTiles([{ pre: "~£", v: 1, suf: "M", l: "Software work delivered" }, { v: sumIF, dec: 1, l: "Cumulative impact factor" }, { v: 1000, suf: "+", l: "Students & professionals mentored" }, { v: 8, suf: "+", l: "Years of experience" }])
         + `<div class="hero__cta hero__cta--left rv" style="--d:.25s"><a class="btn btn--cy btn--lg" href="${mail}">Start a conversation <span class="arr">→</span></a><a class="btn btn--ghost btn--lg" href="#services">See services</a></div>` }));
-      set("svcHead", secHead("Services", "What I can *help with.*", "Each service is backed by published work or shipped products. Click an item to see the evidence."));
+      set("svcHead", secHead("Services", "Each service is backed by published work or shipped products. Click an item to see the evidence."));
       set("svcGrid", D.services.map((v, i) => `
-        <article class="svc svc--${esc(v.color)} rv" style="--d:${(i % 2) * 0.08}s">
-          <div class="svc__top"><span class="svc__badge">${esc(v.n)}</span><span class="mono">${pad2(i + 1)}</span></div>
+        <article class="svc svc--${esc(v.color)}${v.wide ? " svc--wide" : ""} rv" style="--d:${(i % 2) * 0.08}s">
+          <div class="svc__top"><span class="svc__badge">${esc(v.n)}</span></div>
           <h3>${esc(v.title)}</h3>
           <p>${esc(v.text)}</p>
           <ul class="svc__list">${v.deliver.map(d => `<li>${esc(d)}</li>`).join("")}</ul>
           <div class="svc__proof"><span class="mono">Backed by</span>${v.proof.map(pr => `<a href="${esc(pr.href)}">${esc(pr.label)}</a>`).join("")}</div>
         </article>`).join(""));
-      set("procHead", secHead("Process", "How we'd *work together.*"));
+      set("procHead", secHead("How an engagement works"));
       set("procList", D.process.map((m, i) => `<li class="method rv" style="--d:${i * 0.08}s"><span class="method__n">${pad2(i + 1)}</span><b>${esc(m.title)}</b><p>${esc(m.text)}</p></li>`).join(""));
       set("engList", D.engagements.map((e, i) => `<div class="eng rv" style="--d:${i * 0.08}s"><span class="mono">${pad2(i + 1)}</span><h3>${esc(e.title)}</h3><p>${esc(e.text)}</p></div>`).join(""));
       set("sectorList", D.sectors.map(x => `<span class="chip">${esc(x)}</span>`).join(""));
-      set("consultCta", `<div class="fcta fcta--big rv"><div><p class="label">Let's talk</p><p class="fcta__t">Tell me about your project, <em class="it">I'll reply by email.</em></p></div><a class="btn btn--cy btn--lg" href="${mail}">${esc(P.email)} <span class="arr">↗</span></a></div>`);
+      set("consultCta", `<div class="fcta fcta--big rv"><p class="fcta__t">Tell me about your proposal or project.</p><a class="btn btn--cy btn--lg" href="${mail}">${esc(P.email)} <span class="arr">↗</span></a></div>`);
     },
 
     about() {
@@ -345,22 +366,22 @@
         meta: `<div class="bio rv" style="--d:.15s">${P.bio.map(p => `<p>${esc(p)}</p>`).join("")}</div>
           <div class="hero__cta hero__cta--left rv" style="--d:.2s"><a class="btn btn--cy btn--lg" href="${esc(P.cv)}" target="_blank" rel="noopener">Download CV <span class="arr">↓</span></a><button class="btn btn--ghost btn--lg" data-copy-email>Copy email</button></div>
           <div class="idlinks rv" style="--d:.25s">${P.socials.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ↗</a>`).join("")}</div>` }));
-      set("subnav", [["journey", "Experience"], ["education", "Education"], ["honors", "Honours"], ["skills", "Skills"], ["certifications", "Languages & certificates"], ["teaching.html", "Teaching →"]]
+      set("subnav", [["journey", "Experience"], ["education", "Education"], ["honors", "Honours"], ["skills", "Skills"], ["certifications", "Languages & certificates"], ["./teaching", "Teaching →"]]
         .map(([id, l]) => `<a href="${id.includes(".") ? id : "#" + id}">${l}</a>`).join(""));
       const subLinks = $$("#subnav a"); let lastSub = null;
       U.onScroll(vh => { let cur = null; subLinks.forEach(a => { const s = document.getElementById(a.getAttribute("href").replace(/^#/, "")); if (s && s.getBoundingClientRect().top < vh * 0.35) cur = a; }); subLinks.forEach(a => a.classList.toggle("is-on", a === cur)); if (cur && cur !== lastSub) { lastSub = cur; const bar = $("#subnav"); bar.scrollTo({ left: cur.offsetLeft - bar.clientWidth / 2 + cur.offsetWidth / 2, behavior: reduced ? "auto" : "smooth" }); } });
       set("journey", journeyHTML()); setupJourney();
-      set("eduHead", secHead("Education", "Where I _learned it._"));
+      set("eduHead", secHead("Education"));
       set("eduGrid", D.education.map((e, i) => `
         <article class="ecard rv" style="--d:${i * 0.08}s">
-          <span class="ecard__i">${pad2(i + 1)}</span><span class="ecard__y">${esc(e.years)}</span>
+          <span class="ecard__y">${esc(e.years)}</span>
           <h3>${esc(e.degree)}</h3><p class="ecard__s">${esc(e.school)}</p>
           <p class="ecard__note">${esc(e.note)}</p><p class="ecard__d">${esc(e.detail)}</p>
           ${e.link ? `<a class="ecard__link" href="${esc(e.link.url)}" target="_blank" rel="noopener">${esc(e.link.label)} ↗</a>` : ""}
         </article>`).join(""));
-      set("honHead", secHead("Honours & awards", "Recognition *along the way.*"));
+      set("honHead", secHead("Honours and awards"));
       set("honList", D.honors.map(h => `<li class="hon rv"><span class="hon__y">${esc(h.year)}</span><div><b>${esc(h.title)}</b><p>${esc(h.text)}</p></div><span class="hon__o">${esc(h.org)}</span></li>`).join(""));
-      set("skillHead", secHead("Toolbox", "Technical *skills.*"));
+      set("skillHead", secHead("Technical skills"));
       set("skillGrid", D.skills.map((s, i) => `<div class="skill rv" style="--d:${(i % 3) * 0.06}s"><h3>${esc(s.group)}</h3><div class="chips chips--static">${s.items.map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div></div>`).join(""));
       set("langList", D.languages.map(l => `<li><b>${esc(l.name)}</b><span>${esc(l.level)}</span>${l.note ? `<small class="mono">${esc(l.note)}</small>` : ""}</li>`).join(""));
       set("certList", D.certifications.map(c => `<li><span class="mono">${esc(c.when)}</span><b>${esc(c.group)}</b><p>${esc(c.items)}</p></li>`).join(""));
@@ -372,8 +393,8 @@
       const post = id && posts.find(x => x.id === id && x.body);
       if (post) {
         document.title = `${post.title} | ${P.name}`;
-        set("phero", pheroHTML({ label: `${post.tag} · ${post.date}`, title: post.title, lead: post.summary || "", crumb: "Blog" }).replace('<span aria-current="page">Blog</span>', '<a href="blog.html">Blog</a>'));
-        set("blogMain", `<article class="post rv">${post.body.map(p => `<p>${inline(p)}</p>`).join("")}${post.url ? `<p><a class="btn btn--ghost btn--sm" href="${esc(post.url)}" target="_blank" rel="noopener">Source <span class="arr">↗</span></a></p>` : ""}<p><a class="link-btn" href="blog.html">← All posts</a></p></article>`);
+        set("phero", pheroHTML({ label: `${post.tag} · ${post.date}`, title: post.title, lead: post.summary || "", crumb: "Blog" }).replace('<span aria-current="page">Blog</span>', '<a href="blog">Blog</a>'));
+        set("blogMain", `<article class="post rv">${post.body.map(p => `<p>${inline(p)}</p>`).join("")}${post.url ? `<p><a class="btn btn--ghost btn--sm" href="${esc(post.url)}" target="_blank" rel="noopener">Source <span class="arr">↗</span></a></p>` : ""}<p><a class="link-btn" href="blog">← All posts</a></p></article>`);
         return;
       }
       set("phero", pheroHTML({ ...B, crumb: "Blog" }));
@@ -389,7 +410,7 @@
   };
 
   function postItem(n, i, full) {
-    const href = n.body ? `blog.html?p=${encodeURIComponent(n.id)}` : n.url;
+    const href = n.body ? `blog?p=${encodeURIComponent(n.id)}` : n.url;
     const ext = !n.body && n.url;
     const inner = `<span class="nitem__d">${esc(n.date)}</span><span class="tag">${esc(n.tag)}</span><span class="nitem__t">${esc(n.title)}${i === 0 ? '<span class="newb">new</span>' : ""}${full && n.summary ? `<small>${esc(n.summary)}</small>` : ""}</span>${href ? `<span class="nitem__a">${ext ? "↗" : "→"}</span>` : "<span></span>"}`;
     return href
@@ -399,23 +420,12 @@
 
   function grantsHTML() {
     return D.grants.map((g, i) => `
-      <article class="grant grant--${esc(g.color)} rv" style="--d:${i * 0.08}s">
+      <article class="grant rv" style="--d:${(i % 2) * 0.08}s">
         <div class="grant__top"><span class="mono">${esc(g.code)}</span><span class="mono">${esc(g.period)}</span></div>
-        <div class="grant__amt">${esc(g.amount)}</div>
         <h3>${esc(g.title)}</h3>
         <p>${esc(g.text)}</p>
-        <div class="grant__foot"><span><b>${esc(g.role)}</b></span><span>${esc(g.funder)}</span></div>
+        <div class="grant__foot"><b>${esc(g.role)}</b><span>${esc(g.funder)}</span><span>${esc(g.amount)}</span></div>
       </article>`).join("");
-  }
-
-  function setupRotator() {
-    const rot = $("#rot"), w = $("#rotWord"), words = P.rotating; let i = 0;
-    const fit = () => { const pad = parseFloat(getComputedStyle(rot).paddingLeft) * 2; rot.style.width = (w.offsetWidth + pad) + "px"; };
-    w.textContent = words[0]; fit();
-    $("#heroTitle").classList.add("is-in");
-    if (reduced || words.length < 2) return;
-    setInterval(() => { w.classList.add("out"); setTimeout(() => { i = (i + 1) % words.length; w.textContent = words[i]; w.classList.remove("out"); w.classList.add("in-start"); fit(); void w.offsetWidth; w.classList.remove("in-start"); }, 420); }, 2600);
-    addEventListener("resize", fit);
   }
 
   /* ================= PUBLICATIONS APP ================= */
@@ -423,9 +433,9 @@
     const R = D.pubPage, all = U.pubs.map((p, i) => ({ ...p, _i: i, _first: U.pubIsFirst(p) }));
     set("phero", pheroHTML({ ...R, crumb: "Research", meta: statTiles([
       { v: published.length, l: "Published" }, { v: q1.length, l: "SCIE-Q1" }, { v: sumIF, dec: 1, l: "Cumulative IF" }, { v: firsts.length, l: "First-author" }, { v: reviews.length, l: "Under review" }]) }));
-    set("grantsHead", secHead("Funded research", "Grants I *help lead.*", "One national and two university research grants, as technical coordinator or technical lead."));
+    set("grantsHead", secHead("Funded and accepted projects", "International, national and university research projects."));
     set("grantsList", grantsHTML());
-    set("pubHead", secHead("Publications", "Every paper, *in one place.*", "Search, filter by topic or year, and copy a citation or BibTeX in one click."));
+    set("pubHead", secHead("Publications", "Search, filter by topic or year, and copy a citation or BibTeX in one click."));
 
     // chart by year (stacked)
     const years = [...new Set(all.map(p => p.year))].sort();
