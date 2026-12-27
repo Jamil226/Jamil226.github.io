@@ -2,28 +2,19 @@
 import { content } from "../content.js";
 import { NAV } from "./nav.js";
 const P = content.profile, year = new Date().getFullYear();
-const academic = ["Google Scholar", "ORCID", "Web of Science"];
-const groups = [
-  { title: "Research Profiles", links: P.socials.filter(s => academic.includes(s.label)) },
-  { title: "Professional", links: P.socials.filter(s => !academic.includes(s.label)) },
-];
+const toTop = () => scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 </script>
 
 <template>
   <footer class="footer">
     <div class="wrap">
       <div class="footer__cols">
-        <address>
-          <b>{{ P.name }}</b>
-          <span>{{ P.role }}</span>
-          <span>{{ P.affiliation }}</span>
-          <span>{{ P.location }}</span>
-          <a :href="`mailto:${P.email}`">{{ P.email }}</a>
-        </address>
-        <nav class="footer__pages" aria-label="Pages"><h2>Pages</h2><RouterLink v-for="[to, name] in NAV" :key="to" :to="to">{{ name }}</RouterLink></nav>
-        <nav v-for="g in groups" :key="g.title" :aria-label="g.title"><h2>{{ g.title }}</h2><SmartLink v-for="s in g.links" :key="s.url" :href="s.url">{{ s.label }}</SmartLink></nav>
+        <nav aria-label="Pages"><h2>Pages</h2><RouterLink v-for="[to, name] in [['/', 'Home'], ...NAV]" :key="to" :to="to">{{ name }}</RouterLink></nav>
+        <nav aria-label="Profiles"><h2>Profiles</h2><SmartLink v-for="s in P.socials" :key="s.url" :href="s.url">{{ s.label }}</SmartLink></nav>
+        <address><h2>Contact</h2><a :href="`mailto:${P.email}`">{{ P.email }}</a><span>{{ P.affiliation }}</span><span>{{ P.location }}</span><SmartLink :href="P.cv">Download CV</SmartLink></address>
       </div>
-      <div class="footer__end"><span>© {{ year }} {{ P.name }}</span><SmartLink :href="P.cv">Curriculum Vitae (PDF)</SmartLink></div>
+      <span class="footer__big" aria-hidden="true">{{ P.shortName }}<b>.</b></span>
+      <div class="footer__end"><span>© {{ year }} {{ P.name }}</span><button class="linkbtn" @click="toTop">Back to Top</button></div>
     </div>
   </footer>
 </template>
