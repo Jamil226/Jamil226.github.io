@@ -17,7 +17,7 @@ try {
   for (const name of readdirSync(dir)) if (name !== ".git") rmSync(join(dir, name), { recursive: true });
   cpSync("dist", dir, { recursive: true });
   writeFileSync(join(dir, ".nojekyll"), "");
-  writeFileSync(join(dir, "README.md"), "# Muhammad Jamil: personal website\n\nThis branch holds the built site that GitHub Pages serves. Don't edit it by hand: the source is on the [`vue` branch](../../tree/vue).\n");
+  cpSync("README.md", join(dir, "README.md"));
   git(["add", "-A"], dir);
   if (git(["status", "--porcelain"], dir)) {
     const trailer = process.env.COMMIT_TRAILER ? ["-m", process.env.COMMIT_TRAILER] : [];

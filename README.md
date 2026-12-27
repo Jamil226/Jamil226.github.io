@@ -1,58 +1,58 @@
-# Muhammad Jamil: personal website
+# Muhammad Jamil
 
-A portfolio built with Vue 3, Vue Router and Vite, hosted on GitHub Pages. Moving between pages doesn't reload the browser, and the build also writes a complete HTML file for each page, so direct links and search engines work.
+**AI Engineer, Project Lead and Research Proposal Writer**
 
-## Run it
+Doctoral Researcher in Computer Engineering, Kocaeli University, İzmit, Turkey
 
-Needs Node 22.12 or newer.
+[Website](https://jamil226.github.io) · [Curriculum Vitae](https://jamil226.github.io/assets/cv.pdf) · [Google Scholar](https://scholar.google.com/citations?hl=en&user=fAj-0MMAAAAJ) · [ORCID](https://orcid.org/0000-0002-0934-1069) · [LinkedIn](https://www.linkedin.com/in/jamil226/) · [Email](mailto:jamil138.amin@gmail.com)
 
-```bash
-npm install
-npm run dev       # preview with live reload at http://localhost:5173
-npm run build     # production build in dist/
-npm run preview   # serve the production build
-```
+## About Me
 
-## Where things are
+I work on artificial intelligence for healthcare. At the Wireless Information and Intelligence Systems (WINS) Research Center, I am Technical Coordinator of AIDCARE, a national diabetes care project funded by the Turkish Health Institutes Presidency (TÜSEB).
 
-| Path | What's in it |
+I also write research proposals, with particular expertise in the Horizon Europe Health cluster, and I am a Senior AI Engineer at Facile Solutions in Birmingham, UK. Before moving to Turkey I was a Lecturer in Computer Science at COMSATS University Islamabad, Sahiwal Campus.
+
+## At a Glance
+
+| | |
 |---|---|
-| `src/content.js` | All text: bio, papers, grants, services, courses, posts |
-| `src/views/` | One file per page |
-| `src/components/` | Shared parts: navigation, search, page sections, paper list |
-| `src/lib/` | Search, citations and other shared logic |
-| `src/router.js` | Page addresses, titles and descriptions |
-| `src/style.css` | Design: colours, type and layout |
-| `public/assets/` | Photo, CV, icons and share image |
-| `scripts/prerender.mjs` | Writes the finished HTML for each page after a build |
+| **Publications** | 19 Journal Articles and 6 Conference Papers |
+| **SCIE-Q1 Articles** | 10 |
+| **Cumulative Impact Factor** | 61.1 |
+| **Funded Research** | 3 Projects |
+| **Software Development** | Nearly £1 Million of Work for International Clients |
+| **Mentoring** | More than 1,000 Students and Professionals |
 
-## Editing content
+## Research Interests
 
-**All text lives in `src/content.js`.** You rarely need to touch the components. Write links to other pages as `research#p-<id>` or `development#products`.
+- Medical Language Models and Retrieval-Augmented Generation
+- Multimodal AI for Nutrition and Diabetes Care
+- Medical Imaging and Computer Vision
+- Digital Twins and Healthcare IoT
+- Secure V2X Communication and Zero Trust
+- AI in Education
 
-- **Add a blog post:** put a new item at the top of `posts: [...]` with `id`, `date`, `tag` and `title`, plus optional `summary`, `url` and `body` (a list of paragraphs, which gives the post its own page at `/blog/<id>`). The tag filters update automatically.
-- **Add a paper:** add an entry to `publications: [...]`.
-  - `type` is `journal`, `conference`, `review` or `thesis`.
-  - Optional fields: `q: "Q1"` (Web of Science quartile), `ifv` (impact factor), `doi` or `url`, `award`, `status` (for papers under review), `tags`.
-  - Add `card: true` to feature the paper on the home page.
-  - The counts, chart, impact-factor total, search and BibTeX all update by themselves.
-- **Totals:** write `%IF%` and `%Q1%` in any text to insert the cumulative impact factor and the number of Q1 papers, counted from `publications`.
-- **Photo:** `public/assets/images/profile.jpg` (4:5). **CV:** `public/assets/cv.pdf`. **Favicons:** `public/assets/images/favicon/`.
-- **Colour:** change `--accent` at the top of `src/style.css`. Dark mode has its own set just below.
-- **Style:** keep it plain. Headings, buttons, links, labels and short descriptions use title case, with small words such as "and", "or", "of" and "for" in lowercase; full sentences and published paper titles stay as they are. Links are underlined text, there is one solid button style, and headings, buttons and lists have no arrows, badges, numbering or entrance animations.
+## Funded Research
 
-## Search
+- **AI-Assisted Diabetes Care (AIDCARE)**, Turkish Health Institutes Presidency (TÜSEB), Technical Coordinator
+- **Clinical AI Diabetes Risk Prediction and Mobile Care**, Kocaeli University, Technical Lead
+- **AQUA-TWIN-AI / MarmaraGuard and MARMON**, Kocaeli University, Technical Lead
 
-- Press **⌘K / Ctrl K**, or click the magnifier, to search the whole site. It covers papers, grants, development projects, courses, student projects, skills, honours and blog posts.
-- Matching ignores accents, so "dogru" finds "Doğru".
-- On the Research page, **/** focuses the paper search. Filters are kept in the URL, so links like `/research?topic=LLM&q1=1` can be shared.
+## Selected Publications
 
-## Publish
+- [AIDCare: A Technical Proof-of-Concept for Integrating Personalized Nutrition, Physical Activity, and AI-Assisted Care in Diabetes Lifestyle Management](https://doi.org/10.3390/nu18203353), *Nutrients*, 2026
+- [Design and Evaluation of a Source-Grounded Medical LLM for Clinical Decision Support and Patient Care in Trustworthy Diagnostic Systems](https://doi.org/10.3390/diagnostics16193142), *Diagnostics*, 2026
+- [A Secure, Lightweight, and Low-Latency Edge–Cloud Architecture for Intelligent V2X Communication Systems](https://doi.org/10.3390/engproc2026154073), *EEPES 2026*, **Best Paper Award**
+- [A Lightweight Zero Trust Framework for Secure 5G VANET Vehicular Communication](https://doi.org/10.1109/MWC.015.2300418), *IEEE Wireless Communications*, 2024
 
-The source is on the `vue` branch. The `main` branch holds only the built site, which GitHub Pages serves.
+[See All Publications](https://jamil226.github.io/research)
 
-```bash
-git add -A && git commit -m "Describe the change"
-git push                 # saves the source on the vue branch
-npm run publish-site     # builds and puts the site live
-```
+## Education
+
+- **Ph.D. in Computer Engineering**, Kocaeli University, Turkey, 2025–Present
+- **M.S. in Computer Science**, COMSATS University Islamabad, Sahiwal Campus, Pakistan, 2019–2021
+- **B.S. in Computer Science**, Bahauddin Zakariya University Multan, Sub Campus Sahiwal, Pakistan, 2014–2018
+
+## Work with Me
+
+I am open to proposal partnerships, research collaborations and AI or software projects. Write to me at [jamil138.amin@gmail.com](mailto:jamil138.amin@gmail.com) or see my [consulting services](https://jamil226.github.io/consultancy).
