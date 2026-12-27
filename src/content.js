@@ -1,12 +1,9 @@
 /* =========================================================================
    SITE CONTENT: everything on every page comes from this file.
    Source: Muhammad Jamil's CV (cv/cv_standalone.tex, cv/Muhammad Jamil - CV.docx).
-
-   Inline formatting for headline strings:
-     {word} → highlight block
    ========================================================================= */
 
-window.PORTFOLIO = {
+export const content = {
   meta: {
     siteTitle: "Muhammad Jamil",
     description: "Muhammad Jamil: AI engineer and doctoral researcher in Computer Engineering at Kocaeli University, working on medical LLMs, multimodal AI for diabetes care and secure V2X communication.",
@@ -17,9 +14,9 @@ window.PORTFOLIO = {
     shortName: "Jamil",
     initials: "MJ",
     authorMatch: ["Muhammad Jamil"],             // bolded in author lists
-    photo: "assets/images/profile.jpg",
+    photo: "/assets/images/profile.jpg",
     email: "jamil138.amin@gmail.com",
-    cv: "assets/cv.pdf",
+    cv: "/assets/cv.pdf",
     location: "İzmit, Kocaeli, Turkey",
     role: "Technical Coordinator & Project Lead",
     affiliation: "WINS Research Center, Kocaeli University",
@@ -508,7 +505,7 @@ window.PORTFOLIO = {
      Newest first. Fields:
        id (unique slug), date, tag, title, summary (optional),
        url (optional external link), body (optional array of paragraphs;
-       if present the post gets its own page at blog?p=<id>).
+       if present the post gets its own page at blog/<id>).
      Paragraphs support **bold** and [link text](https://…).
      Example of a full post:
      { id: "my-first-post", date: "Dec 2026", tag: "Essay", title: "…",
@@ -541,4 +538,4 @@ window.PORTFOLIO = {
   const fill = v => typeof v === "string" ? v.replace(/%IF%/g, total).replace(/%Q1%/g, q1)
     : v && typeof v === "object" ? (Object.keys(v).forEach(k => v[k] = fill(v[k])), v) : v;
   fill(D);
-})(window.PORTFOLIO);
+})(content);

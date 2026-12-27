@@ -1,44 +1,44 @@
 # Muhammad Jamil: personal website
 
-A static, multi-page portfolio that runs on GitHub Pages as-is. It needs no build step, framework or Jekyll.
+A portfolio built with Vue 3, Vue Router and Vite, hosted on GitHub Pages. Moving between pages doesn't reload the browser, and the build also writes a complete HTML file for each page, so direct links and search engines work.
 
-## Pages
+## Run it
 
-| File | What's on it |
+Needs Node 22.12 or newer.
+
+```bash
+npm install
+npm run dev       # preview with live reload at http://localhost:5173
+npm run build     # production build in dist/
+npm run preview   # serve the production build
+```
+
+## Where things are
+
+| Path | What's in it |
 |---|---|
-| `index.html` | **Home**: hero with a live map of every paper, key facts, expertise, funded projects, featured papers, AIDCARE panel, research areas, latest updates, contact |
-| `about.html` | **About**: bio, experience map, education, honours, skills, languages and certifications |
-| `blog.html` | **Blog**: posts with tag filters; posts that have a `body` get their own page at `/blog?p=<id>` |
-| `consultancy.html` | **Consultancy**: nine professional services, each linked to supporting papers or products, plus process, ways to engage and sectors |
-| `research.html` | **Research**: funded grants, then every paper with search, filters, a year chart, APA citation, BibTeX and `.bib` export |
-| `teaching.html` | **Teaching**: courses with GitHub repos, teaching methodology, supervised final-year projects and committees |
-| `development.html` | **Development**: AIDCare and the other featured software products, plus client websites |
-| `404.html` | Not-found page |
-
-Navbar: Home · About · Blog · Consultancy | logo | Research · Teaching · Development · Let's talk
-
-Services on the Consultancy page are in `services: [...]` in `data.js`.
-
-## Clean URLs
-
-Moving between pages is quick because each page asks the browser to preload a link when you hover it, then cross-fades to it. Browsers without support just navigate normally.
-
-Pages are linked without the extension (`/about`, not `/about.html`). GitHub Pages serves `about.html` at `/about` by itself, so the files keep their `.html` names. In `data.js`, write links as `research#p-<id>` or `development#products`. Don't add a trailing slash: `/about/` is a 404.
+| `src/content.js` | All text: bio, papers, grants, services, courses, posts |
+| `src/views/` | One file per page |
+| `src/components/` | Shared parts: navigation, search, paper map, career map, carousel |
+| `src/lib/` | Search, citations and other shared logic |
+| `src/router.js` | Page addresses, titles and descriptions |
+| `src/style.css` | Design: colours, type and layout |
+| `public/assets/` | Photo, CV, icons and share image |
+| `scripts/prerender.mjs` | Writes the finished HTML for each page after a build |
 
 ## Editing content
 
-**All text lives in `assets/js/data.js`.** You never need to touch the HTML.
+**All text lives in `src/content.js`.** You rarely need to touch the components. Write links to other pages as `research#p-<id>` or `development#products`.
 
-- **Add a blog post:** put a new item at the top of `posts: [...]` with `id`, `date`, `tag` and `title`, plus optional `summary`, `url` and `body` (a list of paragraphs, which gives the post its own page). The tag filters update automatically.
+- **Add a blog post:** put a new item at the top of `posts: [...]` with `id`, `date`, `tag` and `title`, plus optional `summary`, `url` and `body` (a list of paragraphs, which gives the post its own page at `/blog/<id>`). The tag filters update automatically.
 - **Add a paper:** add an entry to `publications: [...]`.
   - `type` is `journal`, `conference`, `review` or `thesis`.
-  - Optional fields: `q: "Q1"`, `ifv` (impact factor), `doi` or `url`, `award`, `status` (for papers under review), `tags`.
+  - Optional fields: `q: "Q1"` (Web of Science quartile), `ifv` (impact factor), `doi` or `url`, `award`, `status` (for papers under review), `tags`.
   - Add `card: {...}` to feature the paper on the home page.
   - The counts, chart, impact-factor total, search and BibTeX all update by themselves.
-- **Headline formatting:** `{word}` puts a highlight block behind a word.
 - **Totals:** write `%IF%` and `%Q1%` in any text to insert the cumulative impact factor and the number of Q1 papers, counted from `publications`.
-- **Photo:** `assets/images/profile.jpg` (4:5). **CV:** `assets/cv.pdf`. **Favicons:** `assets/images/favicon/`.
-- **Colour:** change `--cy`, `--cy-deep` and `--cy-bright` at the top of `assets/css/style.css`. The navy bands (`.hero, .phero, .now`) have their own set just below.
+- **Photo:** `public/assets/images/profile.jpg` (4:5). **CV:** `public/assets/cv.pdf`. **Favicons:** `public/assets/images/favicon/`.
+- **Colour:** change `--cy`, `--cy-deep` and `--cy-bright` at the top of `src/style.css`. The navy bands (`.hero, .phero, .now`) have their own set just below.
 
 ## Search
 
@@ -46,26 +46,8 @@ Pages are linked without the extension (`/about`, not `/about.html`). GitHub Pag
 - Matching ignores accents, so "dogru" finds "Doğru".
 - On the Research page, **/** focuses the paper search. Filters are kept in the URL, so links like `/research?topic=LLM&q1=1` can be shared.
 
-## Preview locally
+## Deploy
 
-```bash
-npx serve
-# open http://localhost:3000
-```
+Every push to `main` builds and publishes the site through `.github/workflows/deploy.yml`.
 
-Use `npx serve` rather than `python3 -m http.server`: Python's server doesn't resolve `/about` to `about.html`, and neither does opening the files directly.
-
-## Deploy to GitHub Pages
-
-1. Create a repository named `Jamil226.github.io`.
-2. Push this folder to its `main` branch. The `cv/` source folder is kept out by `.gitignore`.
-   ```bash
-   git init && git add . && git commit -m "Portfolio"
-   git branch -M main
-   git remote add origin https://github.com/Jamil226/Jamil226.github.io.git
-   git push -u origin main
-   ```
-3. In **Settings → Pages**, set Source to *Deploy from a branch*, `main`, `/ (root)`.
-4. The site goes live at `https://jamil226.github.io` within a minute or two.
-
-`404.html` uses `<base href="/">`, which is correct for a `username.github.io` repository. If you host the site at `username.github.io/some-repo/` instead, change it to `<base href="/some-repo/">`.
+One-time setup: in the repository's **Settings → Pages**, set **Source** to **GitHub Actions**.
