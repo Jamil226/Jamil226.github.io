@@ -8,7 +8,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.js --outDir .ssr --emptyOutDir && node scripts/prerender.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "publish-site": "npm run build && node scripts/publish.mjs"
   },
   "dependencies": {
     "vue": "^3.5.48",

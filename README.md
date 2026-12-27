@@ -46,8 +46,12 @@ npm run preview   # serve the production build
 - Matching ignores accents, so "dogru" finds "Doğru".
 - On the Research page, **/** focuses the paper search. Filters are kept in the URL, so links like `/research?topic=LLM&q1=1` can be shared.
 
-## Deploy
+## Publish
 
-Every push to `main` builds and publishes the site through `.github/workflows/deploy.yml`.
+The source is on the `vue` branch. The `main` branch holds only the built site, which GitHub Pages serves.
 
-One-time setup: in the repository's **Settings → Pages**, set **Source** to **GitHub Actions**.
+```bash
+git add -A && git commit -m "Describe the change"
+git push                 # saves the source on the vue branch
+npm run publish-site     # builds and puts the site live
+```
