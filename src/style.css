@@ -181,6 +181,8 @@ html:has(.subnav) { scroll-padding-top: 118px; }
 .more { margin-top: 20px; }
 .mail { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; margin-top: 20px; }
 .mail a { font-weight: 600; font-size: clamp(1.25rem, 3.4vw, 1.9rem); overflow-wrap: anywhere; }
+.wa { margin-top: 24px; }
+.wa .btn { display: inline-flex; align-items: center; gap: 10px; }
 @media (max-width: 860px) { .sec__in { grid-template-columns: minmax(0, 1fr); } .sec__head h2 { padding-top: 0; } }
 @media (max-width: 600px) { .row, .row--even, .rows--two { grid-template-columns: minmax(0, 1fr); } .row__side br { display: none; } .list--two { columns: 1; } }
 

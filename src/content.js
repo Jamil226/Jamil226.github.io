@@ -16,6 +16,7 @@ export const content = {
     authorMatch: ["Muhammad Jamil"],             // bolded in author lists
     photo: "/assets/images/profile.jpg",
     email: "jamil138.amin@gmail.com",
+    whatsapp: { number: "+90 537 600 8902", url: "https://wa.me/905376008902" },
     cv: "/assets/cv.pdf",
     location: "İzmit, Kocaeli, Turkey",
     role: "Technical Coordinator & Project Lead",

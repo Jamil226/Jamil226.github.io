@@ -28,6 +28,7 @@ function build() {
   D.certifications.forEach(c => add("Certification", c.group, c.when, "about#certifications", c.items));
   D.posts.forEach(n => add("Blog", n.title, `${n.tag} · ${n.date}`, n.body ? `blog/${n.id}` : `blog#b-${n.id}`, [n.summary, ...(n.body || [])].join(" ")));
   P.socials.forEach(s => add("Profile", s.label, s.url.replace(/^https?:\/\//, ""), s.url));
+  add("Action", "Message on WhatsApp", P.whatsapp.number, P.whatsapp.url, "contact phone chat", 2);
   add("Action", "Download CV", "PDF", P.cv, "resume curriculum vitae", 2);
   add("Action", "Copy Email Address", P.email, "action:copy-email", "contact mail", 2);
   add("Action", "Toggle Dark Mode", "", "action:toggle-theme", "theme light", 1);

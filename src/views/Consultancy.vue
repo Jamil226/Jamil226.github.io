@@ -1,6 +1,7 @@
 <script setup>
 import { content as D } from "../content.js";
 import PageHero from "../components/PageHero.vue";
+import WhatsAppLink from "../components/WhatsAppLink.vue";
 import PageSection from "../components/PageSection.vue";
 const email = D.profile.email, mail = `mailto:${email}?subject=${encodeURIComponent("Consultancy Enquiry")}`;
 const SECTIONS = [["current", "Current Work"], ["services", "Services"], ["process", "How It Works"], ["engagement", "Ways to Work Together"], ["enquire", "Enquiries"]];
@@ -25,5 +26,5 @@ const SECTIONS = [["current", "Current Work"], ["services", "Services"], ["proce
     <ul class="rows"><li v-for="e in D.engagements" :key="e.title" class="row row--even"><h3>{{ e.title }}</h3><p>{{ e.text }}</p></li>
       <li class="row row--even"><h3>Sectors I've Worked In</h3><p>{{ D.sectors.join(", ") }}</p></li></ul>
   </PageSection>
-  <PageSection id="enquire" title="Enquiries"><p class="big">Send me a few lines about your proposal or project, including any deadline.</p><p class="mail"><a :href="mail">{{ email }}</a></p></PageSection>
+  <PageSection id="enquire" title="Enquiries"><p class="big">Send me a few lines about your proposal or project, including any deadline.</p><p class="mail"><a :href="mail">{{ email }}</a></p><WhatsAppLink /></PageSection>
 </template>

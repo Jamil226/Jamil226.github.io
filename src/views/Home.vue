@@ -5,6 +5,7 @@ import { copyEmail } from "../lib/ui.js";
 import CountUp from "../components/CountUp.vue";
 import RiseText from "../components/RiseText.js";
 import PaperMap from "../components/PaperMap.vue";
+import WhatsAppLink from "../components/WhatsAppLink.vue";
 import PageSection from "../components/PageSection.vue";
 import PostList from "../components/PostList.vue";
 
@@ -59,5 +60,6 @@ const areas = D.areas.items.map(a => ({ ...a, count: pubs.filter(p => p.type !==
   <PageSection id="contact" :title="D.contact.title">
     <p class="big">{{ D.contact.text }}</p>
     <p class="mail"><a :href="`mailto:${P.email}`">{{ P.email }}</a><button class="linkbtn" @click="copyEmail">Copy Address</button></p>
+    <WhatsAppLink />
   </PageSection>
 </template>
