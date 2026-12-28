@@ -30,7 +30,7 @@ function draw(now) {
   began ||= now;
   const t = (now - began) / 1000;
   nodes.forEach((n, i) => {
-    const k = still ? 1 : 1 - (1 - clamp((t - 0.1 - i * 0.022) / 1.1)) ** 4, drift = still ? 0 : 5, r = INNER + (n.r - INNER) * k;
+    const k = still ? 1 : 1 - (1 - clamp((t - i * 0.009) / 0.65)) ** 4, drift = still ? 0 : 5, r = INNER + (n.r - INNER) * k;
     n.x = CENTRE + Math.cos(n.a) * r + Math.sin(t * 0.7 + n.phase) * drift;
     n.y = CENTRE + Math.sin(n.a) * r + Math.cos(t * 0.55 + n.phase) * drift;
     if (pointer && !still) {
@@ -63,7 +63,7 @@ onMounted(() => {
     if (busy || !visible) return;
     const pool = nodes.map((_, i) => i).filter(i => (field.value ? inField(nodes[i]) : nodes[i].p.card));
     select(pool[(pool.indexOf(selected.value) + 1) % pool.length]);
-  }, 4200);
+  }, 3000);
 });
 onBeforeUnmount(() => { visible = false; cancelAnimationFrame(frame); clearInterval(timer); io?.disconnect(); });
 </script>

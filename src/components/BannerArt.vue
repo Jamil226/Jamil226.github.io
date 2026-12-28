@@ -15,9 +15,9 @@ function draw(now) {
   began ??= now;
   const t = (now - began) / 1000, dt = Math.min(50, now - (last ?? now));
   last = now;
-  if (!tip.value) turn += dt * 0.00004; // stop turning while a paper is being read
+  if (!tip.value) turn += dt * 0.0001; // stop turning while a paper is being read
   nodes.forEach((n, i) => {
-    const k = 1 - (1 - Math.min(1, Math.max(0, (t - i * 0.014) / 1.2))) ** 4, a = n.a + turn - (1 - k) * 1.4, r = n.r * k;
+    const k = 1 - (1 - Math.min(1, Math.max(0, (t - i * 0.007) / 0.65))) ** 4, a = n.a + turn - (1 - k) * 1.4, r = n.r * k;
     n.x = C + Math.cos(a) * r; n.y = C + Math.sin(a) * r;
     if (pointer) {
       const dx = pointer.x - n.x, dy = pointer.y - n.y, d = Math.hypot(dx, dy);

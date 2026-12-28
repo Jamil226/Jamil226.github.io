@@ -14,7 +14,7 @@ onMounted(() => {
     let began;
     const tick = now => {
       began ??= now;
-      const k = Math.min(1, (now - began) / 1500);
+      const k = Math.min(1, (now - began) / 850);
       shown.value = k < 1 ? before + (number * (1 - (1 - k) ** 4)).toFixed(digits) + after : props.value;
       if (k < 1) frame = requestAnimationFrame(tick);
     };

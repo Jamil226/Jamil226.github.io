@@ -99,12 +99,12 @@ const SECTIONS = [["interests", "Research Interests"], ["grants", "Funded Projec
       <div class="tools__row tools__row--count"><span id="pubCount" aria-live="polite">Showing {{ list.length }} of {{ pubs.length }}</span><button class="linkbtn" @click="exportBib">Export as BibTeX</button>
         <span v-if="active.length" class="pactive">Filtered by {{ active.join(", ") }} <button class="linkbtn" @click="reset">Clear Filters</button></span></div>
     </div>
-    <ol class="plist">
+    <TransitionGroup tag="ol" name="list" class="plist">
       <template v-for="r in rows" :key="r.p ? r.p.id : r.year">
         <PaperItem v-if="r.p" :p="r.p" :tokens="toks" @topic="pickTopic" />
         <li v-else class="pyear">{{ r.year }}</li>
       </template>
-    </ol>
+    </TransitionGroup>
     <p v-if="!list.length">No papers match those filters.</p>
   </PageSection>
 </template>
