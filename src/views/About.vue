@@ -13,7 +13,7 @@ const SECTIONS = [["journey", "Experience"], ["education", "Education"], ["honor
     <figure><img :src="P.photo" :alt="P.name" width="440" height="550" /><figcaption>Based in {{ P.location }}.</figcaption></figure>
   </div>
   <PageSection id="journey" :title="D.journey.title">
-    <ol class="rows"><li v-for="j in D.experience" :key="j.role + j.start" class="row jstep"><span class="row__side">{{ j.period }}</span><div><h3>{{ j.role }}</h3><p class="row__org">{{ j.org.replaceAll(" · ", ", ") }}</p><ul v-if="j.points.length > 1" class="list"><li v-for="p in j.points" :key="p">{{ p }}</li></ul><p v-else>{{ j.points[0] }}</p></div></li></ol>
+    <ol class="timeline"><li v-for="j in D.experience" :key="j.role + j.start" class="row jstep"><span class="row__side">{{ j.period }}</span><div><h3>{{ j.role }}</h3><p class="row__org">{{ j.org.replaceAll(" · ", ", ") }}</p><ul v-if="j.points.length > 1" class="list"><li v-for="p in j.points" :key="p">{{ p }}</li></ul><p v-else>{{ j.points[0] }}</p></div></li></ol>
   </PageSection>
   <PageSection id="education" title="Education">
     <ul class="rows"><li v-for="e in D.education" :key="e.degree" class="row"><span class="row__side">{{ e.years }}</span><div><h3>{{ e.degree }}</h3><p class="row__org">{{ e.school }}</p><p>{{ e.note }}. Supervisor: <SmartLink :href="e.supervisor.url">{{ e.supervisor.name }}</SmartLink><template v-if="e.supervisor.role">, {{ e.supervisor.role }}</template></p><p>{{ e.detail }}</p><p v-if="e.link"><SmartLink :href="e.link.url">{{ e.link.label }}</SmartLink></p></div></li></ul>

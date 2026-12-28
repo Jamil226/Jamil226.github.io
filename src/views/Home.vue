@@ -2,6 +2,8 @@
 import { content as D } from "../content.js";
 import { pubs } from "../lib/publications.js";
 import { copyEmail } from "../lib/ui.js";
+import CountUp from "../components/CountUp.vue";
+import RiseText from "../components/RiseText.js";
 import PaperMap from "../components/PaperMap.vue";
 import PageSection from "../components/PageSection.vue";
 import PostList from "../components/PostList.vue";
@@ -17,13 +19,13 @@ const areas = D.areas.items.map(a => ({ ...a, count: pubs.filter(p => p.type !==
     <div class="wrap">
       <div class="hero__in">
         <div>
-          <h1>{{ P.heroTitle }}</h1>
+          <h1><RiseText :text="P.heroTitle" /></h1>
           <p class="hero__sub">{{ P.heroSub }}</p>
           <p class="actions"><RouterLink to="/consultancy" class="btn">Work with Me</RouterLink><SmartLink :href="P.cv" class="btn btn--line">Download CV</SmartLink></p>
         </div>
         <PaperMap />
       </div>
-      <ul class="facts"><li v-for="f in D.facts" :key="f.value"><b>{{ f.value }}</b><span>{{ f.text }}</span></li></ul>
+      <ul class="facts"><li v-for="f in D.facts" :key="f.value"><CountUp :value="f.value" /><span>{{ f.text }}</span></li></ul>
     </div>
   </header>
 

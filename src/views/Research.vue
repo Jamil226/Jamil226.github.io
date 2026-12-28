@@ -81,7 +81,7 @@ const SECTIONS = [["interests", "Research Interests"], ["grants", "Funded Projec
   <PageSection id="publications" title="Publications" stacked>
     <div class="chart" :class="{ 'has-year': f.year }">
       <div class="chart__bars">
-        <button v-for="y in years" :key="y.year" class="chart__col" :class="{ 'is-on': f.year === String(y.year) }" :aria-label="`${y.year}: ${y.total} papers`" :title="`${y.year}: ${y.j} journal, ${y.c} conference, ${y.r} other`" @click="pickYear(y.year)">
+        <button v-for="(y, i) in years" :key="y.year" :style="{ '--i': i }" class="chart__col" :class="{ 'is-on': f.year === String(y.year) }" :aria-label="`${y.year}: ${y.total} papers`" :title="`${y.year}: ${y.j} journal, ${y.c} conference, ${y.r} other`" @click="pickYear(y.year)">
           <b>{{ y.total }}</b><span class="chart__stack" :style="{ height: `${(y.total / tallest) * 100}%` }"><template v-for="k in ['r', 'c', 'j']" :key="k"><i v-if="y[k]" :class="k" :style="{ flex: y[k] }"></i></template></span><span>{{ y.year }}</span>
         </button>
       </div>

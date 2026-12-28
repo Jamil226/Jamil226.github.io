@@ -20,8 +20,7 @@ try {
   cpSync("README.md", join(dir, "README.md"));
   git(["add", "-A"], dir);
   if (git(["status", "--porcelain"], dir)) {
-    const trailer = process.env.COMMIT_TRAILER ? ["-m", process.env.COMMIT_TRAILER] : [];
-    git(["commit", "-m", `Publish site from vue@${source}`, ...trailer], dir);
+    git(["commit", "-m", `Publish site from vue@${source}`], dir);
     git(["push", "origin", "HEAD:main"], dir);
     console.log("Published. It should be live within a couple of minutes.");
   } else console.log("Nothing changed since the last publish.");
