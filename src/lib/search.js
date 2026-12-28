@@ -19,6 +19,7 @@ function build() {
   D.courses.forEach(c => add("Course", c.title, `${c.where} · ${c.when}`, "teaching#courses", `${c.sub} ${c.text} ${c.repos.map(r => r.label).join(" ")}`));
   D.fyps.forEach(f => add("Student Project", f.name, f.what, "teaching#fyps", f.kind));
   D.committees.forEach(c => add("Committee", c.name, `${c.role} · ${c.level}`, "teaching#committees"));
+  D.consulting.forEach(c => add("Consulting", c.title, c.role, "consultancy#current", c.text));
   D.services.forEach(v => add("Service", v.title, "Consultancy", "consultancy#services", `${v.text} ${v.deliver.join(" ")}`, 2));
   D.experience.forEach(e => add("Experience", e.role, `${e.org} · ${e.period}`, "about#journey", e.points.join(" ")));
   D.education.forEach(e => add("Education", e.degree, `${e.school} · ${e.years}`, "about#education", `${e.note} ${e.supervisor.name} ${e.detail}`));

@@ -46,7 +46,7 @@ export const content = {
   facts: [
     { value: "%IF%", text: "Cumulative Impact Factor, with %Q1% SCIE-Q1 Journal Articles" },
     { value: "%PUBS%", text: "Published Journal and Conference Papers" },
-    { value: "£300K", text: "Software Development Work for International Clients, with 300+ Products" },
+    { value: "£300K", text: "Software Development Work for International Clients, with 300+ Projects" },
     { value: "8+ Years", text: "Building AI and Software for Healthcare, Education and Retail" },
   ],
   expertise: {
@@ -275,7 +275,7 @@ export const content = {
   devPage: {
     label: "Development",
     title: "Software Development",
-    lead: "Alongside research I've delivered £300,000 of software development work: 300+ software products across healthcare, e-commerce and SaaS, for clients in the UK, the USA, the UAE, Oman, the EU and Pakistan, mostly with Laravel, Flutter and REST APIs.",
+    lead: "Alongside research I've delivered £300,000 of software development work: 300+ software projects across healthcare, e-commerce and SaaS, for clients in the UK, the USA, the UAE, Oman, the EU and Pakistan, mostly with Laravel, Flutter and REST APIs.",
   },
   products: [
     { name: "AIDCare", field: "AI-Assisted Diabetes Care · Kocaeli University", period: "2025–Present", blurb: "A technical proof-of-concept integrating personalized nutrition, physical activity and AI-assisted care for diabetes lifestyle management (Nutrients, 2026). Built within the TÜSEB-funded AIDCARE project (Grant No. 33987), where I'm Technical Coordinator; related work covers image-based nutrition estimation and multi-source RAG for diabetes care.", url: "https://doi.org/10.3390/nu18203353", linkLabel: "Read the Paper" },
@@ -449,9 +449,16 @@ export const content = {
     title: "Consulting",
     lead: "Independent consulting in research proposals, applied AI, healthcare technology and software engineering. I have over 8 years' experience building production systems for clients in the UK, the USA, the UAE, Oman, the EU and Pakistan.",
   },
+  consulting: [
+    { title: "Prometeon Tyre Group", url: "https://www.prometeon.com", role: "Proposal Consultant",
+      text: "I'm working with the tyre manufacturer to draft a project proposal in computer vision and industrial automation for TÜBİTAK 1505, Turkey's university–industry cooperation programme." },
+    // add url: "https://www.asquare.academy" once the site is online
+    { title: "A Square Skills Academy", role: "Member, Board of Governors",
+      text: "I advise the academy's leadership on governance, strategic direction and business management." },
+  ],
   services: [
     { title: "EU and International Proposal Writing",
-      text: "Proposal writing for the Horizon Europe Health cluster and for national research calls. I also lead the research and build the technology.",
+      text: "Proposal writing for the Horizon Europe Health cluster and for national programmes such as TÜBİTAK 1505. I also lead the research and build the technology.",
       deliver: ["Call Analysis and Concept Development", "Excellence, Impact and Implementation Sections", "Work Packages, Deliverables and Milestones", "Technical AI and Data Methodology"],
       proof: [{ label: "AIDCARE · TÜSEB", href: "research#grants" }, { label: "KOU-BAP · 2 Projects", href: "research#grants" }] },
     { title: "Language Models and RAG",
@@ -498,7 +505,7 @@ export const content = {
     { title: "Advisory", text: "Ongoing technical guidance for your team's AI or software work." },
     { title: "Workshop", text: "Focused training sessions for teams, students or faculty." },
   ],
-  sectors: ["Healthcare", "Education", "E-Commerce & Retail", "Transportation & V2X", "Real Estate", "Research Institutions"],
+  sectors: ["Healthcare", "Education", "E-Commerce & Retail", "Transportation & V2X", "Manufacturing", "Real Estate", "Research Institutions"],
 
   /* ---------------- BLOG ----------------
      Newest first. Fields:
