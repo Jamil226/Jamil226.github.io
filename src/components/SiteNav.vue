@@ -11,7 +11,7 @@ watch(() => route.fullPath, () => (menuOpen.value = false));
 </script>
 
 <template>
-  <header class="nav">
+  <header class="nav navy">
     <div class="wrap nav__in">
       <RouterLink to="/" class="nav__name">{{ content.profile.name }}</RouterLink>
       <nav id="menu" class="nav__links" :class="{ 'is-open': menuOpen }" aria-label="Main">

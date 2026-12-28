@@ -64,10 +64,15 @@ function exportBib() {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   toast(`Exported ${list.value.length} entries`);
 }
+const SECTIONS = [["interests", "Research Interests"], ["grants", "Funded Projects"], ["publications", "Publications"]];
 </script>
 
 <template>
-  <PageHero :title="D.pubPage.title" :lead="D.pubPage.lead"><p class="lead lead--2">{{ summary }}</p></PageHero>
+  <PageHero :sections="SECTIONS" :title="D.pubPage.title" :lead="D.pubPage.lead"><p class="lead lead--2">{{ summary }}</p></PageHero>
+
+  <PageSection id="interests" title="Research Interests">
+    <ul class="list list--two"><li v-for="i in D.interests" :key="i">{{ i }}</li></ul>
+  </PageSection>
 
   <PageSection id="grants" title="Funded Projects">
     <ul class="rows"><li v-for="g in D.grants" :key="g.code" class="row"><span class="row__side">{{ g.period }}</span><div><h3>{{ g.title }}</h3><p class="row__org">{{ g.role }}. {{ g.funder }}.</p><p v-if="g.text">{{ g.text }}</p><p>{{ g.amount }}</p></div></li></ul>

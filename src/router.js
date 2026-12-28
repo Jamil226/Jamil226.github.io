@@ -15,7 +15,7 @@ const NAME = content.profile.name;
 const page = (path, component, title, description) => ({ path, component, meta: { title: `${title} | ${NAME}`, description } });
 
 export const routes = [
-  { path: "/", component: Home, meta: { title: `${NAME} | AI Engineer & Researcher`, description: "Muhammad Jamil: AI engineer, project lead and research proposal writer. Works on healthcare AI, Horizon Europe Health cluster proposals and software for international clients." } },
+  { path: "/", component: Home, meta: { title: `${NAME} | AI Engineer & Researcher`, description: "Muhammad Jamil: AI engineer, software developer and research and innovation consultant. Works on healthcare AI, Horizon Europe Health cluster proposals and software for international clients." } },
   page("/about", About, "About", "Biography, experience, education, honours and skills of Muhammad Jamil."),
   page("/blog", Blog, "Blog", "Papers, awards, grants and write-ups by Muhammad Jamil."),
   ...content.posts.filter(p => p.body).map(p => ({ ...page(`/blog/${p.id}`, BlogPost, p.title, p.summary || p.title), props: { post: p } })),

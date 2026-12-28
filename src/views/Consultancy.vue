@@ -3,10 +3,11 @@ import { content as D } from "../content.js";
 import PageHero from "../components/PageHero.vue";
 import PageSection from "../components/PageSection.vue";
 const email = D.profile.email, mail = `mailto:${email}?subject=${encodeURIComponent("Consultancy Enquiry")}`;
+const SECTIONS = [["services", "Services"], ["process", "How It Works"], ["engagement", "Ways to Work Together"], ["enquire", "Enquiries"]];
 </script>
 
 <template>
-  <PageHero :title="D.consultPage.title" :lead="D.consultPage.lead"><p class="actions"><a class="btn" :href="mail">Email Me About a Project</a></p></PageHero>
+  <PageHero :sections="SECTIONS" :title="D.consultPage.title" :lead="D.consultPage.lead"><p class="actions"><a class="btn" :href="mail">Email Me About a Project</a></p></PageHero>
   <PageSection id="services" title="Services">
     <ul class="rows"><li v-for="v in D.services" :key="v.title" class="svc">
       <h3>{{ v.title }}</h3><p>{{ v.text }}</p>

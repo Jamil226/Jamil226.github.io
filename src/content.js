@@ -1,6 +1,6 @@
 /* =========================================================================
    SITE CONTENT: everything on every page comes from this file.
-   Source: Muhammad Jamil's CV (cv/cv_standalone.tex, cv/Muhammad Jamil - CV.docx).
+   Kept in step with the CV (cv/cv.tex, outside this repository).
    ========================================================================= */
 
 export const content = {
@@ -21,14 +21,14 @@ export const content = {
     role: "Technical Coordinator & Project Lead",
     affiliation: "WINS Research Center, Kocaeli University",
 
-    heroTitle: "I Build AI for Healthcare and Write the Proposals That Fund It.",
-    heroSub: "I'm a doctoral researcher at Kocaeli University in Turkey and Technical Coordinator of AIDCARE, a national diabetes care project. I also develop software for clients in the UK, the USA and the Gulf.",
+    heroTitle: "Trustworthy Healthcare AI, from Proposal to Product.",
+    heroSub: "I'm Muhammad Jamil, an AI engineer, project lead and doctoral researcher at Kocaeli University. I write the proposals, lead the research and build the software.",
 
     bio: [
       "I'm an AI engineer, project lead and doctoral researcher in Computer Engineering at Kocaeli University. At the university's Wireless Information and Intelligence Systems (WINS) Research Center I'm Technical Coordinator of AIDCARE, an AI-assisted diabetes care project funded by the Turkish Health Institutes Presidency (TÜSEB).",
       "I also write research proposals, with particular expertise in the Horizon Europe Health cluster.",
-      "My work spans generative AI and large language models, multimodal AI, mHealth, digital twins, privacy-preserving AI, zero-trust architectures and secure V2X communication for intelligent transportation systems. My publications have a cumulative impact factor of %IF%, including %Q1% SCIE-Q1 journal articles.",
-      "Since 2021 I've also been a Senior AI Engineer at Facile Solutions (Birmingham, UK), building enterprise products for hospitals, schools and retail. Before Kocaeli I was a Lecturer at COMSATS University Islamabad and a Software Engineer (BPS-17) at Pakistan's Federal Directorate of Education; earlier in industry I worked as a Data Engineer at EPOS Now and a Software Developer at e-Till Solutions in the UK, and I've delivered nearly £1 million of software development work for clients in the UK, the USA, the UAE, Oman, the EU and Pakistan. Along the way I've mentored more than 1,000 students and professionals.",
+      "My work spans generative AI and large language models, AI in healthcare, multimodal AI, mHealth, digital twins, Ambient IoT, privacy-preserving AI, zero-trust architectures and secure V2X communication for intelligent transportation systems. I'm also interested in quantum machine learning (QML) and in cybersecurity with chain of custody. My publications have a cumulative impact factor of %IF%, including %Q1% SCIE-Q1 journal articles.",
+      "Since 2021 I've also been a Senior AI Engineer at Facile Solutions (Birmingham, UK), building enterprise products for hospitals, schools and retail. Before Kocaeli I was a Lecturer at COMSATS University Islamabad; earlier in industry I worked as a Data Engineer at Epos Now and a Software Developer at e-Till Solutions in the UK, and I've delivered £300,000 of software development work for clients in the UK, the USA, the UAE, Oman, the EU and Pakistan. I'm also a member of the governing bodies of software companies in Pakistan, and I've mentored more than 1,000 students and professionals.",
     ],
 
     socials: [
@@ -44,9 +44,10 @@ export const content = {
 
   /* ---------------- HOME ---------------- */
   facts: [
-    { label: "Publications", text: "Cumulative Impact Factor of %IF%, with %Q1% SCIE-Q1 Journal Articles" },
-    { label: "Funding", text: "AIDCARE, Funded by TÜSEB, and Two Kocaeli University Research Grants" },
-    { label: "Software", text: "Nearly £1 Million of Development Work for International Clients" },
+    { value: "%IF%", text: "Cumulative Impact Factor, with %Q1% SCIE-Q1 Journal Articles" },
+    { value: "%PUBS%", text: "Published Journal and Conference Papers" },
+    { value: "£300K", text: "Software Development Work for International Clients, with 300+ Products" },
+    { value: "8+ Years", text: "Building AI and Software for Healthcare, Education and Retail" },
   ],
   expertise: {
     title: "What I Do",
@@ -266,7 +267,7 @@ export const content = {
     { id: "ms-thesis-2021", type: "thesis", year: 2021,
       title: "Counterintelligence Profiling by Cybernated CoC Model for Forensic Analysis",
       authors: "Muhammad Jamil, Muhammad Farhan",
-      venue: "MS Thesis, COMSATS University Islamabad, Sahiwal Campus", details: "Supported by the Department of Counterterrorism (CTD), Punjab",
+      venue: "MS Thesis, COMSATS University Islamabad", details: "Supported by the Department of Counterterrorism (CTD), Punjab",
       tags: ["Forensics", "Security"] },
   ],
 
@@ -274,17 +275,17 @@ export const content = {
   devPage: {
     label: "Development",
     title: "Software Development",
-    lead: "Alongside research I've delivered nearly £1 million of software development work: 20+ commercial applications across healthcare, e-commerce and SaaS, for clients in the UK, the USA, the UAE, Oman, the EU and Pakistan, mostly with Laravel, Flutter and REST APIs.",
+    lead: "Alongside research I've delivered £300,000 of software development work: 300+ software products across healthcare, e-commerce and SaaS, for clients in the UK, the USA, the UAE, Oman, the EU and Pakistan, mostly with Laravel, Flutter and REST APIs.",
   },
   products: [
     { name: "AIDCare", field: "AI-Assisted Diabetes Care · Kocaeli University", period: "2025–Present", blurb: "A technical proof-of-concept integrating personalized nutrition, physical activity and AI-assisted care for diabetes lifestyle management (Nutrients, 2026). Built within the TÜSEB-funded AIDCARE project (Grant No. 33987), where I'm Technical Coordinator; related work covers image-based nutrition estimation and multi-source RAG for diabetes care.", url: "https://doi.org/10.3390/nu18203353", linkLabel: "Read the Paper" },
     { name: "Facile Solutions Suite", field: "Enterprise SaaS · Birmingham, UK", period: "2021–Present", blurb: "FS HMS (hospital management with electronic patient records and billing), FS LMS (learning management with automated assessment engines) and FS POS (multi-branch point of sale and inventory tracking). Multi-tenant, role-based access control and automated data pipelines, built with Laravel, Flutter and Microsoft Azure.", url: "https://facilesol.co.uk", linkLabel: "facilesol.co.uk" },
-    { name: "English Mama", field: "Online English Coaching · UK", period: "", blurb: "Bilingual website in English and Polish for an online English coaching business, with lesson packages, a shop, free-trial booking and a student login.", url: "https://englishmama.network/", linkLabel: "englishmama.network" },
-    { name: "Maemes", field: "Food Chain Management · London, UK", period: "2019–2021", blurb: "Online food ordering, branch inventory synchronisation, kitchen display dispatch and secure POS integrations for a UK fast-food chain.", url: "https://www.e-till2.co.uk/maemes/", linkLabel: "View Project" },
-    { name: "AZ Engineers", field: "Construction & Infrastructure · Oman", period: "", blurb: "Corporate website for a construction and infrastructure contractor, presenting its projects, news and company profile.", url: "https://www.azengineers.com", linkLabel: "azengineers.com" },
-    { name: "ARK Enterprises", field: "Enterprise Web · Muscat, Oman", period: "2020–2021", blurb: "Corporate digital infrastructure, catalogue management and a customer portal for industrial supplies.", url: "https://arkenterprisellc.com/", linkLabel: "arkenterprisellc.com" },
+    { name: "English Mama", field: "Online English Coaching · UK", period: "2026", blurb: "Bilingual website in English and Polish for an online English coaching business, with lesson packages, a shop, free-trial booking and a student login.", url: "https://englishmama.network/", linkLabel: "englishmama.network" },
+    { name: "AZ Engineers", field: "Construction & Infrastructure · Oman", period: "2026", blurb: "Corporate website for a construction and infrastructure contractor, presenting its projects, news and company profile.", url: "https://www.azengineers.com", linkLabel: "azengineers.com" },
+    { name: "ARK Enterprises", field: "Enterprise Web · Muscat, Oman", period: "2026", blurb: "Corporate digital infrastructure, catalogue management and a customer portal for industrial supplies.", url: "https://arkenterprisellc.com/", linkLabel: "arkenterprisellc.com" },
     { name: "Livenor Real Estate", field: "Real Estate Brokerage · Dubai, UAE", period: "2020", blurb: "Interactive property listing portal with geolocation search, property valuation calculators and CRM integrations.", url: "https://livenorrealestatebrokers.com", linkLabel: "Visit Site" },
     { name: "Al-Aziz Institute", field: "LMS & Examinations · Pakistan", period: "2019", blurb: "End-to-end institutional LMS with live lecture scheduling, digital gradebooks, automated quiz grading and fee management.", url: "http://alazizinstitute.com", linkLabel: "alazizinstitute.com" },
+    { name: "Maemes", field: "Food Chain Management · London, UK", period: "2015–2018", blurb: "Mobile app for online ordering with its APIs and backend, branch inventory synchronisation, kitchen display dispatch and secure POS integrations for a UK fast-food chain.", url: "https://www.e-till2.co.uk/maemes/", linkLabel: "View Project" },
   ],
   clients: [
     { name: "Student Circus", what: "UK Job Portal for International Students", url: "https://studentcircus.com" },
@@ -315,42 +316,56 @@ export const content = {
     { kind: "Research", start: "2025", period: "2025–Present", role: "Technical Coordinator & Project Lead", org: "AI-Assisted Diabetes Care (AIDCARE) Project · Kocaeli University, İzmit, Turkey", place: "Turkey",
       points: ["Directing AI research architecture for AIDCARE, funded by the Turkish Health Institutes Presidency (TÜSEB Grant No. 33987).", "Architected multi-source RAG LLM pipelines and confidence-aware hybrid vision–language / CNN–MLLM models for clinical decision support and dietary nutrition estimation."] },
     { kind: "Research", start: "2025", period: "2025–Present", role: "Researcher", org: "Wireless Information and Intelligence Systems (WINS) Center · Kocaeli University, İzmit, Turkey", place: "Turkey",
-      points: ["Technical lead on two KOU-BAP grants: Project 4982 (FBA-2026-4982) on clinical AI diabetes risk prediction & mobile care, and Project 5234 (FKA-2026-5234) on AQUA-TWIN-AI / MarmaraGuard wastewater digital twins and MARMON IoT marine early warning.", "Directing interdisciplinary collaborations between AI engineers and clinicians; authored 4+ SCIE-Q1 journal articles."] },
+      points: ["Technical lead on two KOU-BAP grants: Project 4982 (FBA-2026-4982) on clinical AI diabetes risk prediction & mobile care, and Project 5234 (FKA-2026-5234) on AQUA-TWIN-AI / MarmaraGuard wastewater digital twins and MARMON IoT marine early warning.", "Directing interdisciplinary collaborations between AI engineers and clinicians."] },
     { kind: "Industry", start: "2021", period: "2021–Present", role: "Senior AI Engineer", org: "Facile Solutions · Birmingham, UK", place: "UK",
-      points: ["Architected and deployed enterprise software products FS HMS (hospital MIS), FS LMS (learning management) and FS POS (multi-branch point of sale and inventory tracking) using Laravel, Flutter and Microsoft Azure."] },
-    { kind: "Teaching", start: "2023", period: "2023–2025", role: "Lecturer", org: "Department of Computer Science · COMSATS University Islamabad, Sahiwal Campus", place: "Pakistan",
+      points: ["Architected and deployed enterprise software products FS HMS (hospital management), FS LMS (learning management) and FS POS (multi-branch point of sale and inventory tracking) using Laravel, Flutter and Microsoft Azure."] },
+    { kind: "Teaching", start: "2023", period: "2023–2025", role: "Lecturer", org: "Department of Computer Science · COMSATS University Islamabad", place: "Pakistan",
       points: ["Awarded an 'Excellent' Faculty Performance Rating (2024–2025).", "Taught Artificial Intelligence, Mobile Development (Flutter & Android) and Web Technologies; led the SLATE program (2 cohorts) and faculty development on AI using Python and PWA with Laravel.", "Supervised 14+ final-year projects; Convener of the Information Sharing and Industrial Liaison committees."] },
-    { kind: "Industry", start: "2021", period: "2021–2023", role: "Software Engineer (BPS-17)", org: "Federal Directorate of Education · Ministry of Federal Education & Professional Training, Islamabad", place: "Islamabad",
-      points: ["Appointed on national merit by the Federal Public Service Commission (FPSC); engineered digital portals and educational MIS frameworks across federal institutions."] },
+    { kind: "Research", start: "2023", period: "2023–2024", role: "Foreign Consultant", org: "Saudi Basic Science Initiative", place: "Saudi Arabia",
+      points: ["Consultant on MetaLMS, a Basic Science Grant (BSG) project on metahumans, the metaverse, and merging physical and digital identities for smart eLearning."] },
     { kind: "Teaching", start: "2021", period: "2021–2022", role: "Visiting Faculty", org: "Department of Computer Science · University of Sahiwal", place: "Pakistan",
-      points: ["Taught Software Construction & Architecture, and Software Branding & Graphic Design."] },
+      points: ["Taught Mobile Application Development using Flutter and Dart, Software Construction & Architecture, and Software Branding & Graphic Design using Figma and Adobe Illustrator."] },
     { kind: "Teaching", start: "2019", period: "2019–2021", role: "Visiting Faculty", org: "Department of Information Technology · Government Postgraduate College Sahiwal", place: "Pakistan",
-      points: ["Taught Advanced Object-Oriented Programming using Java, Relational Database Management Systems (RDBMS) using Oracle, and Web Engineering."] },
-    { kind: "Industry", start: "2018", period: "2018–2021", role: "Data Engineer", org: "EPOS Now · Norwich, UK", place: "UK",
+      points: ["Taught Advanced Object-Oriented Programming using Java, Relational Database Management Systems (RDBMS) using Oracle, and Web Engineering using Laravel."] },
+    { kind: "Industry", start: "2018", period: "2018–2021", role: "Data Engineer", org: "Epos Now · Norwich, UK", place: "UK",
       points: ["Engineered high-throughput cloud ETL data pipelines, transactional data synchronisation and reporting analytics for enterprise retail POS clients.", "Employee of the Month three times (March, May and June 2018)."] },
     { kind: "Industry", start: "2015", period: "2015–2018", role: "Software Developer", org: "e-Till Solutions · London, UK", place: "UK",
-      points: ["Developed point-of-sale systems, automated kitchen order dispatch and RESTful APIs."] },
+      points: ["Worked on the Maemes food chain product: built its mobile app for online ordering, along with the APIs and backend.", "Developed point-of-sale systems and automated kitchen order dispatch."] },
   ],
   education: [
-    { years: "2025–Present", degree: "Ph.D. in Computer Engineering", school: "Kocaeli University, İzmit, Turkey", note: "CGPA 3.92 / 4.0 · Supervisor: Prof. Dr. Adnan Kavak, Director of the WINS Research Center", detail: "Multimodal AI, medical LLMs, RAG architectures, dietary nutrition estimation, and volume & mass calculation of Turkish food for diabetes care." },
-    { years: "2019–2021", degree: "M.S. in Computer Science", school: "COMSATS University Islamabad, Sahiwal Campus", note: "CGPA 3.74 / 4.0 · Supervisor: Dr. Muhammad Farhan", detail: "Thesis: “Counterintelligence Profiling by Cybernated CoC Model for Forensic Analysis”. Digital forensics, cybersecurity and machine learning, supported by the Department of Counterterrorism (CTD), Punjab." },
-    { years: "2014–2018", degree: "B.S. in Computer Science", school: "Bahauddin Zakariya University Multan, Sub Campus Sahiwal", note: "CGPA 3.63 / 4.0 · Supervisor: Mr. Arslan Ali Mansab Qureshi", detail: "Final-year project: University of Sahiwal Examination System (VB.NET & MySQL).", link: { label: "FYP Demo Video", url: "https://www.youtube.com/watch?v=-hEUwtmb8S8&t=25s" } },
+    { years: "2025–Present", degree: "Ph.D. in Computer Engineering", school: "Kocaeli University, İzmit, Turkey", note: "CGPA 3.92 / 4.0", supervisor: { name: "Prof. Dr. Adnan Kavak", url: "https://avesis.kocaeli.edu.tr/akavak", role: "Director of the WINS Research Center" }, detail: "Multimodal AI, medical LLMs, RAG architectures, dietary nutrition estimation, and volume & mass calculation of Turkish food for diabetes care." },
+    { years: "2019–2021", degree: "M.S. in Computer Science", school: "COMSATS University Islamabad", note: "CGPA 3.74 / 4.0", supervisor: { name: "Assoc. Prof. Dr. Muhammad Farhan", url: "https://scholar.google.com/citations?user=flDECaEAAAAJ&hl=en", role: "" }, detail: "Thesis: “Counterintelligence Profiling by Cybernated CoC Model for Forensic Analysis”. Digital forensics, cybersecurity and machine learning, supported by the Department of Counterterrorism (CTD), Punjab." },
+    { years: "2014–2018", degree: "B.S. in Computer Science", school: "Bahauddin Zakariya University Multan", note: "CGPA 3.63 / 4.0", supervisor: { name: "Mr. Arslan Ali Mansab Qureshi", url: "https://www.linkedin.com/in/arslan-ali-mansab-20040a292/", role: "Senior Lecturer" }, detail: "Final-year project: University of Sahiwal Examination System (VB.NET & MySQL).", link: { label: "FYP Demo Video", url: "https://www.youtube.com/watch?v=-hEUwtmb8S8&t=25s" } },
+  ],
+  interests: [
+    "AI in Healthcare and mHealth",
+    "Medical Large Language Models and Retrieval-Augmented Generation",
+    "Multimodal AI for Nutrition and Diabetes Care",
+    "Medical Imaging and Computer Vision",
+    "Digital Twins and Healthcare IoT",
+    "Ambient IoT",
+    "Quantum Machine Learning (QML)",
+    "Cybersecurity and Chain of Custody",
+    "Secure V2X Communication and Zero Trust",
+    "AI in Education",
   ],
   grants: [
     { code: "TÜSEB 33987", title: "AI-Assisted Diabetes Care (AIDCARE)", funder: "Turkish Health Institutes Presidency (TÜSEB)", amount: "TRY 20 Million", role: "Technical Coordinator", period: "2025–Present", text: "Multimodal AI, medical LLMs, RAG architectures, dietary nutrition estimation, and volume & mass calculation of Turkish food for diabetes care." },
     { code: "KOU-BAP 4982", title: "Clinical AI Diabetes Risk Prediction & Mobile Care", funder: "Kocaeli University · FBA-2026-4982", amount: "TRY 250,000", role: "Technical Lead", period: "2024–Present", text: "AI-based diabetes risk prediction delivered through a mobile care app." },
     { code: "KOU-BAP 5234", title: "AQUA-TWIN-AI / MarmaraGuard & MARMON", funder: "Kocaeli University · FKA-2026-5234", amount: "TRY 250,000", role: "Technical Lead · Approved", period: "2024–Present", text: "Wastewater digital twins and MARMON, an IoT marine early-warning system for marine mucilage monitoring." },
+    { code: "BSG MetaLMS", title: "MetaLMS: Metahuman, the Metaverse, and the Merging of Physical and Digital Identities for Smart eLearning", funder: "Saudi Basic Science Initiative · Basic Science Grant (BSG)", amount: "SAR 1.6 Million Overall", role: "Foreign Consultant", period: "2023–2024", text: "" },
   ],
   courses: [
-    { title: "Mobile Application Development", sub: "Flutter & Android", where: "CUI Sahiwal", when: "2024–2025", text: "Dart, the Flutter SDK, state management (Provider, BLoC), REST API integration and Firebase.", repos: [{ label: "AndroidDev", url: "https://github.com/Jamil226/AndroidDev" }] },
-    { title: "Artificial Intelligence & Machine Learning", sub: "Course Instructor & Lab Lead", where: "CUI Sahiwal", when: "2024–2025", text: "State-space search, reinforcement learning, probabilistic modelling, deep learning architectures and LLM prompt engineering.", repos: [{ label: "SP25-AI", url: "https://github.com/Jamil226/SP25-AI" }, { label: "FA24-AI", url: "https://github.com/Jamil226/FA24-AI" }] },
-    { title: "Web Technologies & Full-Stack Engineering", sub: "Course Instructor & Lab Lead", where: "CUI Sahiwal", when: "2024", text: "PHP 8, Laravel, MVC design patterns, relational schemas and asynchronous client communication.", repos: [{ label: "SP24-Web", url: "https://github.com/Jamil226/SP24-Web" }] },
-    { title: "Faculty Development: AI with Python & PWA with Laravel", sub: "Lead Trainer · SLATE Program, 2 Cohorts", where: "CUI Sahiwal", when: "2023–2025", text: "Led two cohorts of the Summer Learning and Teaching Excellence (SLATE) program, training faculty on Progressive Web App development with Laravel, and ran institutional faculty training on AI using Python.", repos: [{ label: "CUI-Faculty-Trainings-AI-using-Python", url: "https://github.com/Jamil226/CUI-Faculty-Trainings-AI-using-Python" }] },
+    { title: "Mobile Application Development", sub: "Flutter & Android", where: "COMSATS University Islamabad", when: "2024–2025", text: "Dart, the Flutter SDK, state management (Provider, BLoC), REST API integration and Firebase.", repos: [{ label: "AndroidDev", url: "https://github.com/Jamil226/AndroidDev" }] },
+    { title: "Artificial Intelligence & Machine Learning", sub: "Course Instructor & Lab Lead", where: "COMSATS University Islamabad", when: "2024–2025", text: "State-space search, reinforcement learning, probabilistic modelling, deep learning architectures and LLM prompt engineering.", repos: [{ label: "SP25-AI", url: "https://github.com/Jamil226/SP25-AI" }, { label: "FA24-AI", url: "https://github.com/Jamil226/FA24-AI" }] },
+    { title: "Web Technologies & Full-Stack Engineering", sub: "Course Instructor & Lab Lead", where: "COMSATS University Islamabad", when: "2024", text: "PHP 8, Laravel, MVC design patterns, relational schemas and asynchronous client communication.", repos: [{ label: "SP24-Web", url: "https://github.com/Jamil226/SP24-Web" }] },
+    { title: "Faculty Development: AI with Python & PWA with Laravel", sub: "Lead Trainer · SLATE Program, 2 Cohorts", where: "COMSATS University Islamabad", when: "2023–2025", text: "Led two cohorts of the Summer Learning and Teaching Excellence (SLATE) program, training faculty on Progressive Web App development with Laravel, and ran institutional faculty training on AI using Python.", repos: [{ label: "CUI-Faculty-Trainings-AI-using-Python", url: "https://github.com/Jamil226/CUI-Faculty-Trainings-AI-using-Python" }] },
+    { title: "Mobile Application Development", sub: "Visiting Faculty", where: "University of Sahiwal", when: "2021–2022", text: "Cross-platform mobile app development with Flutter and Dart.", repos: [] },
     { title: "Software Construction & Architecture", sub: "Visiting Faculty", where: "University of Sahiwal", when: "2021–2022", text: "Design principles and patterns, architectural styles, clean code and refactoring, version control with Git, and agile project tracking with Jira.", repos: [] },
-    { title: "Software Branding & Graphic Design", sub: "Visiting Faculty", where: "University of Sahiwal", when: "2021–2022", text: "Software branding and graphic design with Adobe Illustrator, Adobe Photoshop, Figma and Adobe InDesign.", repos: [] },
+    { title: "Software Branding & Graphic Design", sub: "Visiting Faculty", where: "University of Sahiwal", when: "2021–2022", text: "Brand identity, visual design and interface design with Figma and Adobe Illustrator.", repos: [] },
     { title: "Advanced OOP Using Java", sub: "Visiting Faculty", where: "Govt. Postgraduate College Sahiwal", when: "2019–2021", text: "Advanced object-oriented programming in Java: Swing desktop GUIs, applets, and server-side web pages with JSP.", repos: [] },
-    { title: "RDBMS Using Oracle", sub: "Visiting Faculty", where: "Govt. Postgraduate College Sahiwal", when: "2019–2021", text: "Relational Database Management Systems, taught with Oracle.", repos: [] },
-    { title: "Web Engineering", sub: "Visiting Faculty", where: "Govt. Postgraduate College Sahiwal", when: "2019–2021", text: "", repos: [] },
+    { title: "RDBMS Using Oracle", sub: "Visiting Faculty", where: "Govt. Postgraduate College Sahiwal", when: "2019–2021", text: "Relational database design and SQL, taught with Oracle.", repos: [] },
+    { title: "Web Engineering", sub: "Visiting Faculty", where: "Govt. Postgraduate College Sahiwal", when: "2019–2021", text: "Web application development with Laravel and Bootstrap.", repos: [] },
   ],
   methods: [
     { title: "Project-Based Learning", text: "Every semester project is built end to end in teams and aligned with at least one UN Sustainable Development Goal." },
@@ -391,7 +406,7 @@ export const content = {
     { year: "2024–25", title: "'Excellent' Faculty Performance Rating", org: "COMSATS University Islamabad", text: "Recognised for teaching excellence, curriculum development and research mentorship." },
     { year: "Since 2024", title: "KOU-BAP Scientific Research Grants", org: "Kocaeli University, İzmit", text: "Two funded projects (IDs 4982 and 5234)." },
     { year: "2021", title: "FPSC Merit Selection", org: "Federal Public Service Commission, Islamabad", text: "Software Engineer (BPS-17), selected on nationwide merit." },
-    { year: "2021", title: "PPSC Merit Selection", org: "Punjab Public Service Commission, Sahiwal", text: "Computer Programmer (BPS-17) at BISE Sahiwal, selected on provincial merit." },
+    { year: "2021", title: "PPSC Merit Selection", org: "Punjab Public Service Commission", text: "Computer Programmer (BPS-17), selected on provincial merit." },
     { year: "2018", title: "Employee of the Month, Three Times", org: "Epos Now, Norwich, UK", text: "March, May and June 2018, for software engineering output, code quality and product delivery." },
     { year: "2015", title: "Prime Minister's National Laptop Scheme Award", org: "Government of Pakistan / HEC", text: "Merit award for top academic standing during the B.S. at BZU." },
   ],
@@ -410,8 +425,9 @@ export const content = {
   ],
   certifications: [
     { group: "Mathematics and Quantum Computing", items: "Mathematics Behind Backpropagation · Quantum Computing 101", when: "Udemy · 2026" },
-    { group: "Large Language Models", items: "Mathematics Behind Large Language Models", when: "Udemy · 2025" },
-    { group: "AI, LLMs & MLOps Engineering", items: "Complete MLOps Bootcamp · Building GenAI Apps (Gemini Pro) · LLMs & Transformers Math · YOLOv8/v11 Vision", when: "Udemy · 2024" },
+    { group: "Generative and Agentic AI", items: "Complete Agentic AI Bootcamp with LangGraph and LangChain · Complete Generative AI Course with LangChain and Hugging Face · Building Gen AI Apps with Gemini Pro · Mathematics Behind Large Language Models and Transformers", when: "Udemy · 2025" },
+    { group: "MLOps and Computer Vision", items: "Complete MLOps Bootcamp with End-to-End ML Projects · YOLOv8 and YOLO11 Custom Object Detection and Web Apps", when: "Udemy · 2025" },
+    { group: "Security, Mobile and 3D Development", items: "Cryptography and Hashing Fundamentals in Python and Java · Flutter Riverpod Essential Course · Flutter BLoC Complete Course · Unreal Engine 5 Complete Beginners Course", when: "Udemy · 2025" },
     { group: "Higher Education Quality", items: "Outcome-Based Education (OBE) & Continuous Quality Improvement (CQI) Accreditation Standards", when: "Udemy · 2023" },
     { group: "Mobile Apps & Conversational AI", items: "Build ChatGPT Application in Flutter (OpenAI API) · Flutter & Dart Complete Guide · Flutter & Firebase", when: "Udemy · 2022–2023" },
     { group: "Full-Stack, Security & Design", items: "Master Laravel Applications · Digital Forensics & Electronic Evidence · Adobe Illustrator CC Advanced", when: "Udemy · 2021–2022" },
@@ -513,12 +529,13 @@ export const content = {
   },
 };
 
-/* %IF% and %Q1% in the text above are filled in from the publications list,
+/* %IF%, %Q1% and %PUBS% in the text above are filled in from the publications list,
    so the totals stay right when a paper is added. */
 (function (D) {
   const total = D.publications.reduce((a, p) => a + (p.ifv || 0), 0).toFixed(1);
+  const papers = content.publications.filter(p => p.type === "journal" || p.type === "conference").length;
   const q1 = D.publications.filter(p => p.q === "Q1").length;
-  const fill = v => typeof v === "string" ? v.replace(/%IF%/g, total).replace(/%Q1%/g, q1)
+  const fill = v => typeof v === "string" ? v.replace(/%IF%/g, total).replace(/%Q1%/g, q1).replace(/%PUBS%/g, papers)
     : v && typeof v === "object" ? (Object.keys(v).forEach(k => v[k] = fill(v[k])), v) : v;
   fill(D);
 })(content);

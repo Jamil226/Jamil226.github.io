@@ -1,6 +1,6 @@
 # Muhammad Jamil
 
-**AI Engineer, Project Lead and Research Proposal Writer**
+**AI Engineer, Software Developer, and Research and Innovation Consultant**
 
 Doctoral Researcher in Computer Engineering, Kocaeli University, İzmit, Turkey
 
@@ -10,7 +10,7 @@ Doctoral Researcher in Computer Engineering, Kocaeli University, İzmit, Turkey
 
 I work on artificial intelligence for healthcare. At the Wireless Information and Intelligence Systems (WINS) Research Center, I am Technical Coordinator of AIDCARE, a national diabetes care project funded by the Turkish Health Institutes Presidency (TÜSEB).
 
-I also write research proposals, with particular expertise in the Horizon Europe Health cluster, and I am a Senior AI Engineer at Facile Solutions in Birmingham, UK. Before moving to Turkey I was a Lecturer in Computer Science at COMSATS University Islamabad, Sahiwal Campus.
+I also write research proposals, with particular expertise in the Horizon Europe Health cluster, and I am a Senior AI Engineer at Facile Solutions in Birmingham, UK. Before moving to Turkey I was a Lecturer in Computer Science at COMSATS University Islamabad.
 
 ## At a Glance
 
@@ -19,16 +19,20 @@ I also write research proposals, with particular expertise in the Horizon Europe
 | **Publications** | 19 Journal Articles and 6 Conference Papers |
 | **SCIE-Q1 Articles** | 10 |
 | **Cumulative Impact Factor** | 61.1 |
-| **Funded Research** | 3 Projects |
-| **Software Development** | Nearly £1 Million of Work for International Clients |
+| **Funded Research** | 4 Projects |
+| **Software Development** | £300,000 of Work for International Clients, with 300+ Products |
 | **Mentoring** | More than 1,000 Students and Professionals |
 
 ## Research Interests
 
-- Medical Language Models and Retrieval-Augmented Generation
+- AI in Healthcare and mHealth
+- Medical Large Language Models and Retrieval-Augmented Generation
 - Multimodal AI for Nutrition and Diabetes Care
 - Medical Imaging and Computer Vision
 - Digital Twins and Healthcare IoT
+- Ambient IoT
+- Quantum Machine Learning (QML)
+- Cybersecurity and Chain of Custody
 - Secure V2X Communication and Zero Trust
 - AI in Education
 
@@ -37,6 +41,7 @@ I also write research proposals, with particular expertise in the Horizon Europe
 - **AI-Assisted Diabetes Care (AIDCARE)**, Turkish Health Institutes Presidency (TÜSEB), Technical Coordinator
 - **Clinical AI Diabetes Risk Prediction and Mobile Care**, Kocaeli University, Technical Lead
 - **AQUA-TWIN-AI / MarmaraGuard and MARMON**, Kocaeli University, Technical Lead
+- **MetaLMS: Metahuman, the Metaverse, and the Merging of Physical and Digital Identities for Smart eLearning**, Saudi Basic Science Initiative, Foreign Consultant, 2023–2024
 
 ## Selected Publications
 
@@ -50,8 +55,8 @@ I also write research proposals, with particular expertise in the Horizon Europe
 ## Education
 
 - **Ph.D. in Computer Engineering**, Kocaeli University, Turkey, 2025–Present
-- **M.S. in Computer Science**, COMSATS University Islamabad, Sahiwal Campus, Pakistan, 2019–2021
-- **B.S. in Computer Science**, Bahauddin Zakariya University Multan, Sub Campus Sahiwal, Pakistan, 2014–2018
+- **M.S. in Computer Science**, COMSATS University Islamabad, Pakistan, 2019–2021
+- **B.S. in Computer Science**, Bahauddin Zakariya University Multan, Pakistan, 2014–2018
 
 ## Work with Me
 

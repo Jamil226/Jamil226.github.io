@@ -2,10 +2,11 @@
 import { content as D } from "../content.js";
 import PageHero from "../components/PageHero.vue";
 import PageSection from "../components/PageSection.vue";
+const SECTIONS = [["courses", "Courses"], ["methods", "How I Teach"], ["fyps", "Final-Year Projects"], ["committees", "Committees"]];
 </script>
 
 <template>
-  <PageHero :title="D.teachingPage.title" :lead="D.teachingPage.lead" />
+  <PageHero :sections="SECTIONS" :title="D.teachingPage.title" :lead="D.teachingPage.lead" />
   <PageSection id="courses" title="Courses">
     <ul class="rows"><li v-for="c in D.courses" :key="c.title" class="row"><span class="row__side">{{ c.when }}</span><div><h3>{{ c.title }}</h3><p class="row__org">{{ c.sub }}, {{ c.where }}</p><p v-if="c.text">{{ c.text }}</p><p v-if="c.repos.length">Code on GitHub: <template v-for="(r, i) in c.repos" :key="r.url">{{ i ? ", " : "" }}<SmartLink :href="r.url">{{ r.label }}</SmartLink></template></p></div></li></ul>
   </PageSection>
