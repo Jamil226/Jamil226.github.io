@@ -10,7 +10,7 @@ Doctoral Researcher in Computer Engineering, Kocaeli University, İzmit, Turkey
 
 I work on artificial intelligence for healthcare. At the Wireless Information and Intelligence Systems (WINS) Research Center, I am Technical Coordinator of AIDCARE, a national diabetes care project funded by the Turkish Health Institutes Presidency (TÜSEB).
 
-I also write research proposals, with particular expertise in the Horizon Europe Health cluster, and I am a Senior AI Engineer at Facile Solutions in Birmingham, UK. Before moving to Turkey I was a Lecturer in Computer Science at COMSATS University Islamabad.
+I also write research proposals, with particular expertise in the Horizon Europe Health cluster, and I am a Senior AI Engineer at Facile Sol Group Limited in Birmingham, UK. Before moving to Turkey I was a Lecturer in Computer Science at COMSATS University Islamabad.
 
 ## At a Glance
 
