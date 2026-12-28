@@ -35,6 +35,7 @@ export const content = {
       { label: "Google Scholar", url: "https://scholar.google.com/citations?hl=en&user=fAj-0MMAAAAJ" },
       { label: "ORCID", url: "https://orcid.org/0000-0002-0934-1069" },
       { label: "Web of Science", url: "https://www.webofscience.com/wos/author/record/KDN-6375-2024" },
+      { label: "Scopus", url: "https://www.scopus.com/authid/detail.uri?authorId=58516717200" },
       { label: "LinkedIn", url: "https://www.linkedin.com/in/jamil226/" },
       { label: "GitHub", url: "https://github.com/Jamil226" },
       { label: "Hugging Face", url: "https://huggingface.co/jamil226" },
