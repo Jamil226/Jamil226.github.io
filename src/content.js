@@ -34,11 +34,10 @@ export const content = {
     socials: [
       { label: "Google Scholar", url: "https://scholar.google.com/citations?hl=en&user=fAj-0MMAAAAJ" },
       { label: "ORCID", url: "https://orcid.org/0000-0002-0934-1069" },
-      { label: "Web of Science", url: "https://www.webofscience.com/wos/author/record/N-5668-2019" },
+      { label: "Web of Science", url: "https://www.webofscience.com/wos/author/record/KDN-6375-2024" },
       { label: "LinkedIn", url: "https://www.linkedin.com/in/jamil226/" },
       { label: "GitHub", url: "https://github.com/Jamil226" },
       { label: "Hugging Face", url: "https://huggingface.co/jamil226" },
-      { label: "Behance", url: "https://www.behance.net/jamil226" },
     ],
   },
 
