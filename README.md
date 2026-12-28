@@ -20,7 +20,7 @@ I also write research proposals, with particular expertise in the Horizon Europe
 | **SCIE-Q1 Articles** | 10 |
 | **Cumulative Impact Factor** | 61.1 |
 | **Funded Research** | 4 Projects |
-| **Software Development** | £300,000 of Work for International Clients, with 300+ Products |
+| **Software Development** | £300,000 of Work for International Clients, with 300+ Projects |
 | **Mentoring** | More than 1,000 Students and Professionals |
 
 ## Research Interests
